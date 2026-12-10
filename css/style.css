@@ -1,0 +1,2368 @@
+/* reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Noto Serif KR', serif;
+    color: #333;
+    line-height: 1.45;
+    word-break: keep-all;
+    background: #fff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+li {
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    border: 0;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+input {
+    font: inherit;
+}
+
+i {
+    font-style: normal;
+}
+
+
+/* ----------------------------------------------------------
+   변수
+   ---------------------------------------------------------- */
+:root {
+    /* color */
+    --main: #1B5C4D;
+    --main-dark: #134236;
+    --gray-bg: #f3f2f0;
+    --text: #333;
+    --text-sub: #666;
+    --line: #e5e5e5;
+    --footer-bg: #333;
+    --footer-line: #565656;
+    --dim: rgba(0, 0, 0, 0.5);
+    /* 사진 위에 덮는 색 */
+
+    /* font family */
+    --serif: 'Noto Serif KR', serif;
+    --sans: 'Noto Sans KR', sans-serif;
+
+    /* font size (PC 기준) */
+    --fs-h1: 56px;
+    /* 비주얼 타이틀 */
+    --fs-h2: 40px;
+    /* 공연명 */
+    --fs-h3: 32px;
+    /* 섹션 제목 */
+    --fs-lg: 24px;
+    --fs-md: 20px;
+    --fs-base: 18px;
+    --fs-sm: 16px;
+    --fs-xs: 14px;
+    --fs-visual-p: 24px;
+    /* 비주얼 서브텍스트 */
+    --fs-perf-name: 40px;
+    /* 공연명 (h4) */
+    --fs-card-h: 24px;
+    /* 할인 카드 제목 (h4) */
+    --fs-card-p: 16px;
+    /* 할인 카드 설명 (p) */
+    --fs-course-strong: 28px;
+    /* 추천코스 카드 번호/제목 (strong) */
+
+    /* size */
+    --header-h: 80px;
+    --popup-h: 40px;
+    --logo-h: 50px;
+    --container: 1440px;
+    --perf-w: 586px;
+    /* 공연 사진 가로 */
+    --perf-h: 550px;
+    /* 공연 사진 세로 */
+    --discount-h: 550px;
+    /* 할인 카드 세로 */
+    --map-h: 550px;
+    /* 지도 세로 */
+    --course-card-w: 650px;
+    --course-card-h: 240px;
+    --visual-btn-w: 350px;
+    /* 자세한 일정보기 버튼 */
+    --side: 40px;
+    /* 좌우 여백 */
+}
+
+/* 태블릿 : 피그마 시안 가로 1199px 기준 값 (실제 화면이 작으면 JS 가 1199px 기준으로 전체를 축소해서 보여줌) */
+@media (max-width: 1199px) {
+    :root {
+        --fs-h1: 48px;
+        --fs-visual-p: 20px;
+        --fs-perf-name: 48px;
+        --fs-card-h: 24px;
+        --fs-card-p: 16px;
+        --fs-course-strong: 28px;
+        --header-h: 80px;
+        --popup-h: 56px;
+        --logo-h: 54px;
+        --perf-w: 586px;
+        --perf-h: 500px;
+        --map-h: 800px;
+        --visual-btn-w: 300px;
+        --side: 40px;
+    }
+}
+
+/* 모바일 : 피그마 시안 가로 767px 기준 값 */
+@media (max-width: 767px) {
+    :root {
+        --header-h: 72px;
+        --fs-h1: 56px;
+        --fs-visual-p: 18px;
+        --visual-btn-w: 186px;
+        --side: 20px;
+    }
+}
+
+
+/* ----------------------------------------------------------
+   공통
+   ---------------------------------------------------------- */
+.wrap {
+    position: relative;
+    overflow: hidden;
+}
+
+.inner {
+    position: relative;
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+}
+
+@media (max-width: 1479px) {
+    .inner {
+        padding: 0 var(--side);
+    }
+}
+
+.sec-tit {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+}
+
+/* 둥근 화살표 버튼 (공연 / 추천코스) */
+.arrows {
+    display: flex;
+    gap: 8px;
+}
+
+.arrows button {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--main);
+    color: var(--main);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: .3s;
+}
+
+.arrows button:hover {
+    background: var(--main);
+    color: #fff;
+}
+
+/* 모바일 전용 요소 */
+.m-br {
+    display: none;
+}
+
+.btn-more-m {
+    display: none;
+}
+
+.discount .more-arrow {
+    display: none;
+}
+
+.plus {
+    position: relative;
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+}
+
+.plus::before,
+.plus::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+}
+
+.plus::before {
+    width: 20px;
+    height: 1.5px;
+}
+
+.plus::after {
+    width: 1.5px;
+    height: 20px;
+}
+
+
+/* ----------------------------------------------------------
+   header
+   ---------------------------------------------------------- */
+.header {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    color: #fff;
+}
+
+/* 상단 공지 팝업 */
+.header .popup {
+    height: var(--popup-h);
+    background: #fff;
+    color: var(--text);
+    font-size: var(--fs-xs);
+    font-family: var(--serif);
+}
+
+.header .popup .inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.header .popup p {
+    flex: 1;
+    min-width: 0;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.header .popup p i {
+    margin-right: 8px;
+    font-size: 16px;
+}
+
+.header .popup .close {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+.header .popup label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.header .popup input {
+    display: none;
+}
+
+.header .popup .chk {
+    width: 12px;
+    height: 12px;
+    border: 1px solid #333;
+    display: block;
+    position: relative;
+}
+
+.header .popup input:checked+.chk::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    background: #333;
+}
+
+.header .popup .btn-close {
+    font-size: 14px;
+}
+
+.header.popup-off .popup {
+    display: none;
+}
+
+/* 헤더 본체 */
+.header-box {
+    position: relative;
+    height: var(--header-h);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    transition: background .3s, border-color .3s, color .3s;
+}
+
+.header-box .inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header .logo a {
+    display: block;
+}
+
+.header .logo img {
+    height: var(--logo-h);
+    width: auto;
+}
+
+.header .logo .logo-b {
+    display: none;
+}
+
+.header .gnb {
+    z-index: 2;
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    height: var(--header-h);
+}
+
+.header .gnb>ul {
+    display: flex;
+    height: 100%;
+}
+
+.header .gnb>ul>li {
+    position: relative;
+}
+
+.header .gnb>ul>li>a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0 24px;
+    font-size: var(--fs-base);
+    font-weight: 500;
+    position: relative;
+    white-space: nowrap;
+}
+
+/* 호버 시 가운데에서 좌우로 퍼지는 볼더 바텀 */
+.header .gnb>ul>li>a::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -1px;
+    width: 0;
+    height: 3px;
+    background: var(--main);
+    transform: translateX(-50%);
+    transition: width .35s;
+}
+
+.header .gnb>ul>li:hover>a::after {
+    width: 100%;
+}
+
+/* 메가메뉴 : li 바로 아래에 붙어서 내려옴 (li 와 .sub 사이에 빈틈이 없어서 마우스가 끊기지 않음) */
+.header .gnb .sub {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translateX(-50%);
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s;
+    z-index: 2;
+}
+
+.header .gnb .sub li a {
+    display: block;
+    padding: 8px 24px;
+    font-size: var(--fs-sm);
+    color: var(--text-sub);
+    white-space: nowrap;
+    transition: color .2s;
+}
+
+.header .gnb .sub li:first-child a {
+    padding-top: 24px;
+}
+
+/* ul>li 와 첫 메뉴 사이 간격도 마우스 인식 */
+.header .gnb .sub li a:hover {
+    color: var(--main);
+    font-weight: 700;
+}
+
+/* 메가메뉴 흰 배경 */
+.header .bg {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 100%;
+    height: 0;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .06);
+    transition: height .35s;
+    pointer-events: none;
+}
+
+.header .btn-ticket {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 32px;
+    border: 1px solid currentColor;
+    border-radius: 100px;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    transition: .3s;
+}
+
+.header .btn-menu {
+    display: none;
+    font-size: 24px;
+    color: inherit;
+    width: 48px;
+    height: 48px;
+}
+
+/* 흰색 상태 : 메뉴 호버 / 스크롤 / 전체메뉴 열림 */
+.header.on {
+    color: var(--text);
+}
+
+.header .dk {
+    color: var(--text) !important;
+    border-color: var(--text) !important;
+}
+
+.header .dk img {
+    filter: invert(1);
+}
+
+.header.on .header-box {
+    background: #fff;
+    border-bottom-color: var(--line);
+}
+
+.header.on .logo .logo-w {
+    display: none;
+}
+
+.header.on .logo .logo-b {
+    display: block;
+}
+
+.header.open .gnb .sub {
+    opacity: 1;
+    visibility: visible;
+}
+
+.header.open .bg {
+    height: 240px;
+}
+
+.header .btn-ticket:hover {
+    background: var(--main);
+    border-color: var(--main);
+    color: #fff;
+}
+
+/* 전체 메뉴 (태블릿/모바일) */
+.menu-full {
+    display: none;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    z-index: 90;
+    padding: calc(var(--header-h) + var(--popup-h) + 24px) var(--side) 40px;
+    overflow-y: auto;
+}
+
+.menu-full.show {
+    display: block;
+}
+
+.menu-full>ul>li {
+    border-bottom: 1px solid var(--line);
+}
+
+.menu-full>ul>li>a {
+    display: block;
+    padding: 24px 0;
+    font-size: var(--fs-md);
+    font-weight: 700;
+    position: relative;
+}
+
+.menu-full>ul>li>a::after {
+    content: '\f078';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #999;
+    transition: .3s;
+}
+
+.menu-full>ul>li.open>a::after {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.menu-full .sub {
+    display: none;
+    padding: 0 0 16px;
+}
+
+.menu-full>ul>li.open .sub {
+    display: block;
+}
+
+.menu-full .sub li a {
+    display: block;
+    padding: 8px 0;
+    font-size: var(--fs-sm);
+    color: var(--text-sub);
+}
+
+.menu-full .btn-ticket {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 32px;
+    height: 56px;
+    background: var(--main);
+    color: #fff;
+    font-size: var(--fs-base);
+    font-weight: 600;
+    border-radius: 100px;
+}
+
+
+/* ----------------------------------------------------------
+   container / section
+   ---------------------------------------------------------- */
+.section {
+    position: relative;
+}
+
+.noanim {
+    transition: none !important;
+}
+
+/* ----- visual ----- */
+.visual {
+    height: 100vh;
+    min-height: 640px;
+    color: #fff;
+}
+
+.visual-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.visual-slide .swiper-slide {
+    background: center / cover no-repeat;
+}
+
+.visual-slide .swiper-slide::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--dim);
+}
+
+/* rgba(0,0,0,.5) */
+.visual .inner {
+    height: 100%;
+}
+
+.visual .vis-ui {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 1440px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.visual .vis-ui>* {
+    pointer-events: auto;
+}
+
+.visual .vis-ui .visual-pg.swiper-pagination-bullets {
+    position: absolute;
+    left: 0;
+    right: auto;
+    bottom: calc(88px + 96px + 24px);
+    width: auto;
+    display: flex;
+    gap: 8px;
+}
+
+.visual-pg .swiper-pagination-bullet {
+    width: 40px;
+    height: 4px;
+    margin: 0 !important;
+    border-radius: 0;
+    background: rgba(255, 255, 255, .5);
+    opacity: 1;
+    transition: .3s;
+}
+
+.visual-pg .swiper-pagination-bullet-active {
+    background: #fff;
+}
+
+@media (max-width: 1479px) {
+    .visual .vis-ui .visual-pg.swiper-pagination-bullets {
+        left: var(--side);
+    }
+}
+
+@media (max-width: 1199px) {
+    .visual .vis-ui .visual-pg.swiper-pagination-bullets {
+        bottom: 154px;
+    }
+}
+
+@media (max-width: 767px) {
+    .visual .vis-ui .visual-pg.swiper-pagination-bullets {
+        bottom: 164px;
+    }
+}
+
+.visual .tit {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-top: 24px;
+}
+
+@media (max-width: 1479px) {
+    .visual .tit {
+        left: var(--side);
+    }
+}
+
+.visual .tit h2 {
+    font-size: var(--fs-h1);
+    font-weight: 700;
+}
+
+.visual .tit p {
+    margin-top: 16px;
+    font-size: var(--fs-visual-p);
+    font-weight: 400;
+}
+
+.visual .time {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 88px;
+    height: 96px;
+    display: flex;
+    background: #fff;
+    color: var(--text);
+}
+
+@media (max-width: 1479px) {
+    .visual .time {
+        left: var(--side);
+        right: var(--side);
+    }
+}
+
+.visual .time .txt {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 56px;
+    font-size: var(--fs-md);
+}
+
+.visual .time .txt strong {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+}
+
+.visual .time .txt strong i {
+    font-size: 18px;
+    margin-top: 5px;
+}
+
+.visual .time .btn {
+    width: var(--visual-btn-w);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--main);
+    color: #fff;
+    font-size: var(--fs-md);
+    font-weight: 700;
+    transition: background .3s;
+}
+
+.visual .time .btn:hover {
+    background: var(--main-dark);
+}
+
+
+/* ----- 공연 ----- */
+.perf {
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    padding-top: var(--header-h);
+    background: #fff;
+}
+
+.perf .inner {
+    height: 736px;
+}
+
+/* 초록 박스 + 사진이 겹치는 영역 */
+/* 메인컬러 박스 : 12칼럼 중 7칼럼 끝까지, 위로는 헤더 자리(화면 맨 위)까지 이어짐 */
+.perf .green {
+    position: absolute;
+    left: -100vw;
+    top: calc(var(--header-h) * -1);
+    width: calc(100vw + 830px);
+    height: calc(600px + var(--header-h));
+    background: var(--main);
+}
+
+.perf .sec-tit {
+    position: absolute;
+    left: 0;
+    top: 104px;
+    color: #fff;
+    z-index: 2;
+    line-height: 48px;
+}
+
+.perf .arrows {
+    position: absolute;
+    right: 0;
+    top: 104px;
+    z-index: 3;
+}
+
+.perf .info {
+    position: absolute;
+    left: 0;
+    top: 192px;
+    width: 342px;
+    color: #fff;
+    z-index: 2;
+}
+
+.perf .info .txt h4 {
+    font-size: var(--fs-perf-name);
+    font-weight: 700;
+}
+
+.perf .info .txt .desc {
+    margin-top: 8px;
+    font-size: var(--fs-sm);
+    font-weight: 300;
+}
+
+.perf .info .txt .place,
+.perf .info .txt .date {
+    margin-top: 8px;
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    display: block;
+    padding-left: 24px;
+    position: relative;
+}
+
+.perf .info .txt .place {
+    margin-top: 24px;
+}
+
+.perf .info .txt .place i,
+.perf .info .txt .date i {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 16px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.perf .btn-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 56px;
+    width: 160px;
+    height: 56px;
+    border: 1px solid #fff;
+    font-size: var(--fs-sm);
+    transition: .3s;
+}
+
+.perf .btn-more:hover {
+    background: #fff;
+    color: var(--main);
+    font-weight: 700;
+}
+
+.perf .info .txt {
+    animation: infoIn .6s both;
+}
+
+@keyframes infoIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* 사진 슬라이드 (JS가 translate 로 위치 지정) */
+.perf .track {
+    position: absolute;
+    left: 366px;
+    top: 184px;
+    width: 1800px;
+    height: var(--perf-h);
+    z-index: 1;
+    cursor: grab;
+    user-select: none;
+}
+
+.perf .track:active {
+    cursor: grabbing;
+}
+
+.perf .slide {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--perf-w);
+    height: var(--perf-h);
+    transform-origin: left bottom;
+    transition: transform .7s cubic-bezier(.6, .1, .2, 1), opacity .5s;
+    will-change: transform;
+}
+
+.perf .slide .pic {
+    display: block;
+    width: 100%;
+    height: 100%;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+    overflow: hidden;
+}
+
+.perf .slide .pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.perf .slide .txt {
+    display: none;
+}
+
+
+/* ----- 할인 ----- */
+.discount {
+    min-height: 100vh;
+    background: var(--gray-bg);
+    display: flex;
+    align-items: center;
+    padding-top: var(--header-h);
+}
+
+.discount .inner {
+    overflow: hidden;
+}
+
+@media (min-width: 1480px) {
+    .discount .inner {
+        overflow: visible;
+    }
+}
+
+.discount .sec-tit {
+    margin-bottom: 32px;
+}
+
+.discount .discount-slide {
+    overflow: hidden;
+}
+
+.discount .swiper-slide {
+    height: var(--discount-h);
+}
+
+.discount .card {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--main);
+}
+
+.discount .card .pic {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 380px;
+}
+
+.discount .card .pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform .6s;
+}
+
+.discount .card:hover .pic img {
+    transform: scale(1.05);
+}
+
+/* 아래에서 올라오는 메인색 그라데이션 */
+.discount .card .txt {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 205px;
+    padding: 16px 24px 0;
+    background: var(--main);
+    color: #fff;
+}
+
+.discount .card .txt::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -96px;
+    width: 100%;
+    height: 96px;
+    background: linear-gradient(to top, var(--main), rgba(27, 92, 77, 0));
+    pointer-events: none;
+}
+
+.discount .card .txt::after {
+    content: '';
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    top: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, .7);
+}
+
+.discount .card h4 {
+    font-size: var(--fs-card-h);
+    font-weight: 700;
+}
+
+.discount .card p {
+    margin-top: 8px;
+    font-size: var(--fs-card-p);
+    font-weight: 300;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.discount .card .price {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 8px;
+}
+
+.discount .card .price strong {
+    font-size: var(--fs-lg);
+    font-weight: 700;
+}
+
+.discount .card .price span {
+    font-size: var(--fs-xs);
+    font-weight: 300;
+}
+
+.discount .slide-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.discount .progress {
+    position: relative;
+    flex: 1;
+    height: 3px;
+    background: #d8d8d8;
+}
+
+.discount .progress .swiper-pagination-progressbar-fill {
+    background: var(--main);
+}
+
+.discount .progress.swiper-pagination-progressbar {
+    position: relative;
+}
+
+.discount .btns {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.discount .btns button {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+    color: var(--text);
+    transition: color .2s;
+}
+
+.discount .btns button:hover {
+    color: var(--main);
+}
+
+.discount .btns .pause {
+    font-size: 14px;
+}
+
+
+/* ----- 추천코스 ----- */
+.course {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: var(--header-h);
+    background: #fff;
+}
+
+.course>.inner {
+    width: 100%;
+}
+
+.course-head {
+    display: flex;
+    align-items: center;
+    height: 56px;
+}
+
+.course-head .tab {
+    margin-left: 32px;
+}
+
+.course-head .tab button,
+.tab-map button {
+    height: 34px;
+    padding: 0 24px;
+    border: 1px solid #ddd;
+    border-radius: 100px;
+    background: #fff;
+    font-size: var(--fs-base);
+    font-weight: 500;
+    color: var(--text);
+    transition: .3s;
+    white-space: nowrap;
+}
+
+.tab li.on button {
+    background: var(--main);
+    border-color: var(--main);
+    color: #fff;
+    font-weight: 700;
+}
+
+.tab button:hover {
+    border-color: var(--main);
+}
+
+.tab.tab-map {
+    display: none;
+}
+
+.tab {
+    display: flex;
+    gap: 8px;
+}
+
+.course-head .arrows {
+    margin-left: auto;
+}
+
+.course-body {
+    position: relative;
+    width: 100%;
+    max-width: var(--container);
+    margin: 24px auto 0;
+    padding: 0;
+    height: var(--map-h);
+}
+
+.course-body>.inner {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 464px;
+    height: 100%;
+    padding: 0;
+    z-index: 2;
+}
+
+.course-slide {
+    height: 100%;
+    overflow: hidden;
+}
+
+.course-slide .swiper-slide {
+    height: auto;
+    cursor: pointer;
+}
+
+.course-slide .card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    opacity: .45;
+    transition: opacity .3s;
+}
+
+.course-slide .card.on {
+    opacity: 1;
+}
+
+.course-slide .card .head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.course-slide .card .num {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--main);
+}
+
+.course-slide .card .name {
+    font-size: var(--fs-course-strong);
+    font-weight: 700;
+    flex: 1;
+}
+
+.course-slide .card .head i {
+    font-size: 16px;
+    color: var(--text);
+}
+
+.course-slide .card .desc {
+    margin-top: 8px;
+    font-size: var(--fs-sm);
+    color: var(--text-sub);
+    line-height: 1.5;
+    font-family: var(--sans);
+}
+
+.course-slide .card .pic {
+    margin-top: 24px;
+    width: 100%;
+    height: 304px;
+    overflow: hidden;
+}
+
+.course-slide .card .pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.map-wrap {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 952px;
+    height: 100%;
+    border: 1px solid var(--line);
+    background: #e8efe8;
+    overflow: hidden;
+}
+
+.map-wrap #map {
+    position: absolute;
+    inset: 0;
+}
+
+.course-data {
+    display: none;
+}
+
+/* 대체 지도 (네이버 지도 키가 없을 때) */
+.map-msg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: #e8efe8;
+    text-align: center;
+    font-size: 16px;
+    color: var(--text-sub);
+}
+
+.map-wrap.ready .map-msg {
+    display: none;
+}
+
+/* 지도 마커 (네이버/대체 공용) */
+.mk {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    font-family: var(--sans);
+}
+
+.mk span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: 16px;
+    background: var(--main);
+    border: 2px solid var(--main);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s;
+    white-space: nowrap;
+}
+
+.mk.on {
+    z-index: 5;
+}
+
+.mk.on span {
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 20px;
+    background: #fff;
+    color: var(--main);
+    border: 4px solid var(--main);
+    font-size: 16px;
+}
+
+
+/* ----------------------------------------------------------
+   footer
+   ---------------------------------------------------------- */
+.footer {
+    background: var(--footer-bg);
+    color: #ccc;
+    font-family: var(--sans);
+    padding: 64px 0 56px;
+}
+
+.footer .top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--footer-line);
+}
+
+.footer .logo img {
+    height: 48px;
+    width: auto;
+}
+
+.footer .logo strong {
+    display: block;
+    margin-top: 16px;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: #fff;
+}
+
+.footer .links {
+    display: flex;
+    gap: 8px 24px;
+    flex-wrap: wrap;
+    font-size: var(--fs-xs);
+}
+
+.footer .links li.bold a {
+    color: #fff;
+    font-weight: 700;
+}
+
+.footer .links a:hover {
+    color: #fff;
+}
+
+.footer .info {
+    padding-top: 24px;
+    font-size: var(--fs-xs);
+    font-weight: 300;
+    line-height: 1.7;
+    color: #999;
+}
+
+.footer .info p span {
+    margin-right: 16px;
+    padding-right: 16px;
+    position: relative;
+}
+
+.footer .info p span::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 4px;
+    height: 12px;
+    width: 1px;
+    background: var(--footer-line);
+}
+
+.footer .info p span:last-child::after {
+    display: none;
+}
+
+.footer .info .notice-txt {
+    margin-top: 8px;
+}
+
+.footer .info .copy {
+    margin-top: 16px;
+}
+
+
+/* ----------------------------------------------------------
+   PC 풀페이지 (1200px 이상)
+   ---------------------------------------------------------- */
+@media (min-width: 1200px) {
+
+    html.fullpage,
+    body.fullpage {
+        overflow: hidden;
+        height: 100%;
+        overscroll-behavior: none;
+    }
+
+    /* 푸터 아래로 스크롤 불가 */
+    body.fullpage .wrap {
+        height: 100vh;
+    }
+
+    body.fullpage .container {
+        position: relative;
+        transition: transform .9s cubic-bezier(.65, 0, .25, 1);
+        will-change: transform;
+    }
+
+    body.fullpage .section {
+        height: 100vh;
+        min-height: 0;
+    }
+}
+
+/* 1200 ~ 1479 : 좌우 여백(--side) 만큼 안쪽으로 */
+@media (min-width: 1200px) and (max-width: 1479px) {
+    .perf .green {
+        left: 0;
+        width: calc(var(--side) + 830px);
+    }
+
+    .perf .sec-tit,
+    .perf .info {
+        left: var(--side);
+    }
+
+    .perf .arrows {
+        right: var(--side);
+    }
+
+    .perf .track {
+        left: calc(var(--side) + 366px);
+    }
+
+    .course-body>.inner {
+        left: var(--side);
+    }
+
+    .map-wrap {
+        right: var(--side);
+        width: calc(100% - var(--side) * 2 - 488px);
+    }
+}
+
+/* PC에서 세로가 짧은 노트북 대응 */
+@media (min-width: 1200px) and (max-height: 860px) {
+    .perf .inner {
+        transform: scale(.8);
+        transform-origin: left top;
+    }
+}
+
+
+/* ----------------------------------------------------------
+   태블릿 (1199px 이하)  ※ 피그마 태블릿 시안(가로 1199px) 수치 그대로
+   - 실제 화면이 1199px 보다 작으면 JS(script.js 의 setScale)가 전체를 비율로 축소합니다.
+   ---------------------------------------------------------- */
+@media (max-width: 1199px) {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* 공지 + 헤더 */
+    .header .popup {
+        font-size: 18px;
+    }
+
+    .header .popup p i {
+        margin-right: 16px;
+        font-size: 24px;
+        vertical-align: middle;
+    }
+
+    .header .popup .close {
+        gap: 16px;
+    }
+
+    .header .popup .chk {
+        width: 16px;
+        height: 16px;
+    }
+
+    .header .popup .btn-close {
+        font-size: 16px;
+    }
+
+    .header .gnb,
+    .header .bg {
+        display: none;
+    }
+
+    .header .btn-ticket {
+        display: flex;
+        margin-left: auto;
+        margin-right: 24px;
+        width: 104px;
+        height: 44px;
+        padding: 0 16px;
+        border-radius: 39px;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .header .btn-menu {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 33px;
+        height: 24px;
+        margin: 0;
+        font-size: 32px;
+    }
+
+    /* 비주얼 */
+    .visual {
+        height: 950px;
+        min-height: 0;
+        aspect-ratio: auto;
+    }
+
+    .visual .tit {
+        top: 50%;
+        margin-top: 0;
+    }
+
+    .visual .tit p {
+        margin-top: 8px;
+    }
+
+    .visual .time {
+        bottom: 30px;
+        height: 100px;
+    }
+
+    .visual .time .txt {
+        gap: 80px;
+        font-size: 20px;
+    }
+
+    .visual .time .txt strong {
+        font-size: 20px;
+    }
+
+    .visual .time .btn {
+        font-size: 20px;
+        gap: 8px;
+    }
+
+    /* 섹션 공통 : 상하 120 */
+    .perf {
+        min-height: 0;
+        padding: 0;
+        display: block;
+    }
+
+    .perf::before {
+        display: none;
+    }
+
+    .discount {
+        min-height: 0;
+        padding: 120px 0;
+        display: block;
+    }
+
+    .course {
+        min-height: 0;
+        padding: 120px 0;
+        display: block;
+        position: relative;
+    }
+
+    /* 이달의 공연 : 텍스트 영역 + 사진 (586 x 500) */
+    .perf .inner {
+        height: 859px;
+    }
+
+    .perf .green {
+        left: 0;
+        top: 0;
+        width: 588px;
+        height: 600px;
+    }
+
+    .perf .sec-tit {
+        top: 125px;
+        left: var(--side);
+        font-size: 32px;
+    }
+
+    .perf .arrows {
+        top: 120px;
+        right: var(--side);
+    }
+
+    .perf .info {
+        top: 190px;
+        left: var(--side);
+        width: 244px;
+    }
+
+    .perf .info .txt .desc {
+        margin-top: 4px;
+        max-width: 192px;
+        font-size: 18px;
+        color: #ddd;
+        font-weight: 400;
+    }
+
+    .perf .info .txt .place,
+    .perf .info .txt .date {
+        font-size: 18px;
+        padding-left: 32px;
+    }
+
+    .perf .info .txt .place {
+        margin-top: 24px;
+    }
+
+    .perf .info .txt .date {
+        line-height: 24px;
+    }
+
+    .perf .info .txt .place i,
+    .perf .info .txt .date i {
+        top: 0;
+        font-size: 20px;
+        width: 24px;
+    }
+
+    .perf .btn-more {
+        margin-top: 16px;
+        width: 169px;
+        height: 60px;
+        font-size: 18px;
+    }
+
+    .perf .track {
+        left: 326px;
+        top: 190px;
+    }
+
+    /* 이달의 할인 : 제목 40 + 오른쪽 원형 화살표 */
+    .discount .sec-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+    }
+
+    .discount .sec-head .sec-tit {
+        font-size: 40px;
+        margin: 0;
+    }
+
+    .discount .more-arrow {
+        display: flex;
+        width: 56px;
+        height: 56px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #333;
+        border-radius: 50%;
+        font-size: 20px;
+        transition: .3s;
+    }
+
+    .discount .more-arrow:hover {
+        background: var(--main);
+        border-color: var(--main);
+        color: #fff;
+    }
+
+    /* 추천코스 : 제목 + 탭 한 줄, 아래 지도(가로 1119) + 지도 위 카드 */
+    .course-head {
+        height: 57px;
+    }
+
+    .course-head .sec-tit {
+        font-size: 40px;
+    }
+
+    .course-head .tab {
+        display: flex;
+        margin-left: 40px;
+    }
+
+    .course-head .arrows {
+        display: none;
+    }
+
+    .tab button {
+        height: 42px;
+        padding: 0 24px;
+    }
+
+    .course-body {
+        max-width: none;
+        margin-top: 16px;
+        padding: 0 var(--side);
+        height: calc(var(--map-h) + 0px);
+    }
+
+    .course-body>.inner {
+        left: var(--side);
+        top: auto;
+        bottom: 20px;
+        width: calc(100% - var(--side) * 2);
+        height: auto;
+        padding: 0;
+    }
+
+    .map-wrap {
+        left: var(--side);
+        right: var(--side);
+        width: auto;
+        border: 0;
+    }
+
+    .course-slide {
+        height: auto;
+        padding: 4px 0;
+        overflow: hidden;
+    }
+
+    .course-slide .swiper-slide {
+        width: var(--course-card-w);
+    }
+
+    .course-slide .card {
+        display: flex;
+        gap: 24px;
+        width: 100%;
+        height: var(--course-card-h);
+        padding: 16px;
+        background: #fff;
+        border-radius: 10px;
+        opacity: 1;
+        border: 2px solid transparent;
+        /* 테두리가 카드 안쪽에 그려져서 위아래가 잘리지 않음 */
+    }
+
+    .course-slide .card.on {
+        border-color: var(--main);
+    }
+
+    .course-slide .card .pic {
+        order: -1;
+        margin-top: 0;
+        width: 320px;
+        height: 208px;
+        flex-shrink: 0;
+        border-radius: 10px;
+    }
+
+    .course-slide .card .txt-box {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .course-slide .card .head {
+        gap: 8px;
+    }
+
+    .course-slide .card .desc {
+        margin-top: 8px;
+        font-size: 16px;
+        line-height: 24px;
+        color: var(--text-sub);
+        font-family: var(--serif);
+        display: -webkit-box;
+        -webkit-line-clamp: 6;
+        line-clamp: 6;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .mk span {
+        min-width: 50px;
+        height: 50px;
+        border-radius: 25px;
+        font-size: 18px;
+    }
+
+    .mk.on span {
+        height: 50px;
+        padding: 0 24px;
+        border-radius: 25px;
+        border-width: 4px;
+        font-size: 18px;
+    }
+
+    /* 푸터 */
+    .footer {
+        padding: 112px 0;
+        line-height: 1.2;
+    }
+
+    .footer .top {
+        align-items: flex-end;
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+
+    .footer .links {
+        font-size: 18px;
+    }
+
+    .footer .logo img {
+        height: 63px;
+    }
+
+    .footer .logo strong {
+        display: none;
+    }
+
+    .footer .info {
+        padding-top: 24px;
+        font-size: 16px;
+        line-height: 1.2;
+    }
+
+    .footer .info::before {
+        content: '조원관광진흥(주)';
+        display: block;
+        margin-bottom: 24px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #fff;
+    }
+
+    .footer .info p {
+        margin-top: 8px;
+    }
+
+    .footer .info p span {
+        display: inline-block;
+        margin-right: 24px;
+        padding-right: 24px;
+    }
+
+    .footer .info p span::after {
+        top: 2px;
+        height: 16px;
+    }
+
+    .footer .info .notice-txt {
+        margin-top: 8px;
+    }
+
+    .footer .info .copy {
+        margin-top: 24px;
+        font-size: 14px;
+    }
+}
+
+
+/* ----------------------------------------------------------
+   모바일 (767px 이하)  ※ 피그마 모바일 시안(가로 767px) 수치 그대로
+   ---------------------------------------------------------- */
+@media (max-width: 767px) {
+    .header .btn-ticket {
+        width: auto;
+        height: 56px;
+        padding: 0 28px;
+        border-radius: 28px;
+        font-size: 22px;
+        margin-right: 24px;
+    }
+
+    .header .btn-menu {
+        width: 48px;
+        height: 48px;
+        font-size: 40px;
+    }
+
+    .m-br {
+        display: none;
+    }
+
+    /* 시안은 한 줄 : 줄바꿈 하고 싶으면 이 줄을 지우세요 */
+
+    /* 공지 : 체크박스 없이 X 만 */
+    .header .popup .close label {
+        display: none;
+    }
+
+    .header .popup p i {
+        font-size: 32px;
+    }
+
+    /* 비주얼 : 이미지 900 + 공지 56 */
+    .visual {
+        height: 956px;
+    }
+
+    .visual .time {
+        bottom: 40px;
+    }
+
+    .visual .time .txt {
+        gap: 40px;
+        font-size: 20px;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .visual .time .txt strong {
+        font-size: 18px;
+    }
+
+    .visual .time .txt strong i {
+        display: inline;
+        font-size: 18px;
+    }
+
+    .visual .time .txt>span {
+        font-size: 20px;
+        line-height: 1.45;
+        white-space: nowrap;
+    }
+
+    .visual .time .txt .slash {
+        display: inline;
+    }
+
+    .visual .time .btn {
+        width: 186px;
+        font-size: 18px;
+        flex-direction: row;
+    }
+
+    .visual .time .btn i {
+        display: none;
+    }
+
+    .visual .tit h2 {
+        max-width: none;
+    }
+
+    /* 섹션 제목 : 48 가운데 */
+    .sec-tit {
+        text-align: center;
+        font-size: 48px;
+    }
+
+    /* 이달의 공연 : 카드 리스트 (727 x 250) */
+    .perf {
+        padding: 128px 0 104px;
+    }
+
+    .perf .inner {
+        height: auto;
+    }
+
+    .perf .green,
+    .perf .arrows,
+    .perf .info {
+        display: none;
+    }
+
+    .perf .sec-tit {
+        position: static;
+        color: var(--text);
+        margin-bottom: 40px;
+        font-size: 48px;
+        line-height: 1.45;
+    }
+
+    .perf .track {
+        position: static;
+        width: auto;
+        height: auto;
+        cursor: auto;
+    }
+
+    .perf .slide-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .perf .slide.clone {
+        display: none;
+    }
+
+    .perf .slide {
+        position: static;
+        width: 100%;
+        height: 250px;
+        display: flex;
+        transform: none !important;
+        opacity: 1 !important;
+        background: #fff;
+        border: 0;
+        border-radius: 10px;
+        box-shadow: 0 0 16px rgba(0, 0, 0, .1);
+        overflow: hidden;
+    }
+
+    .perf .slide .pic {
+        width: 270px;
+        height: 100%;
+        min-height: 0;
+        flex-shrink: 0;
+        box-shadow: none;
+    }
+
+    .perf .slide .txt {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        flex: 1;
+        padding: 0 16px 0 32px;
+        min-width: 0;
+    }
+
+    .perf .slide .txt h4 {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--text);
+    }
+
+    .perf .slide .txt .desc {
+        margin-top: 8px;
+        font-size: 20px;
+        color: var(--text-sub);
+        line-height: 1.45;
+    }
+
+    .perf .slide .txt .place,
+    .perf .slide .txt .date {
+        position: relative;
+        display: block;
+        margin-top: 4px;
+        padding-left: 28px;
+        font-size: 20px;
+        color: var(--text-sub);
+        line-height: 1.45;
+        font-family: var(--serif);
+    }
+
+    .perf .slide .txt .place {
+        margin-top: 16px;
+    }
+
+    .perf .slide .txt .place i,
+    .perf .slide .txt .date i {
+        position: absolute;
+        left: 0;
+        top: 6px;
+        margin: 0;
+        font-size: 18px;
+    }
+
+    .perf .slide .txt .btn-more {
+        display: none;
+    }
+
+    .btn-more-m {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 48px auto 0;
+        width: 210px;
+        height: 74px;
+        background: var(--main);
+        color: #fff;
+        font-size: 24px;
+    }
+
+    /* 이달의 할인 */
+    .discount {
+        padding: 120px 0;
+    }
+
+    .discount .sec-head {
+        display: block;
+        margin-bottom: 40px;
+    }
+
+    .discount .sec-head .sec-tit {
+        font-size: 48px;
+    }
+
+    .discount .more-arrow {
+        display: none;
+    }
+
+    .discount .card .txt {
+        padding: 16px 24px 0;
+    }
+
+    .discount .card .txt::after {
+        left: 24px;
+        right: 24px;
+    }
+
+    .discount .card .price {
+        left: 24px;
+        bottom: 40px;
+    }
+
+    .discount .card h4 {
+        margin-top: 8px;
+    }
+
+    .discount .card .price strong {
+        font-size: 24px;
+    }
+
+    .discount .card .price span {
+        font-size: 16px;
+    }
+
+    .discount .slide-ctrl {
+        gap: 32px;
+        margin-top: 24px;
+    }
+
+    .discount .btns {
+        gap: 8px;
+    }
+
+    .discount .btns button {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+    }
+
+    .discount .btns .pause {
+        font-size: 20px;
+    }
+
+
+    /* 추천코스 : 제목 / 지도(767 x 800, 가로 꽉 참) / 지도 위에 탭 + 카드 */
+    .course {
+        padding: 128px 0 120px;
+    }
+
+    .course-head {
+        height: auto;
+        display: block;
+    }
+
+    .course-head .sec-tit {
+        width: 100%;
+        text-align: center;
+    }
+
+    .course-head .tab {
+        display: none;
+    }
+
+    .tab-map button {
+        height: 48px;
+        padding: 0 28px;
+        font-size: 20px;
+    }
+
+    .tab.tab-map {
+        display: flex;
+        position: absolute;
+        left: var(--side);
+        bottom: 280px;
+        z-index: 5;
+    }
+
+    .course-body {
+        margin-top: 40px;
+        padding: 0;
+    }
+
+    .course-body>.inner {
+        left: 0;
+        width: 100%;
+        bottom: 20px;
+        padding: 0;
+    }
+
+    .map-wrap {
+        left: 0;
+        right: 0;
+    }
+
+    /* 푸터 (글자 20 / 행간 24) */
+    .footer {
+        padding: 100px 0 99px;
+    }
+
+    .footer .top {
+        display: block;
+    }
+
+    .footer .logo {
+        margin-bottom: 40px;
+    }
+
+    .footer .logo img {
+        height: 63px;
+        margin-bottom: 16px;
+    }
+
+    .footer .logo strong {
+        display: block;
+        margin-top: 0;
+        font-size: 20px;
+    }
+
+    .footer .links {
+        gap: 8px 24px;
+        font-size: 20px;
+        margin-bottom: 40px;
+        line-height: 1.2;
+    }
+
+    .footer .info {
+        padding-top: 0;
+        font-size: 20px;
+    }
+
+    .footer .info::before {
+        display: none;
+    }
+
+    .footer .info p span {
+        display: block;
+        margin: 8px 0 0;
+        padding: 0;
+    }
+
+    .footer .info p span:first-child {
+        margin-top: 0;
+    }
+
+    .footer .info p span::after {
+        display: none;
+    }
+
+    .footer .info p {
+        margin-top: 8px;
+    }
+
+    .footer .info .notice-txt {
+        margin-top: 24px;
+    }
+
+    .footer .info .copy {
+        margin-top: 24px;
+        font-size: 20px;
+    }
+}
+
+
+/* ----- 깨짐 방지 최소 너비 ----- */
+html,
+body {
+    min-width: 320px;
+}
+
+.perf .slide {
+    min-width: 280px;
+}
+
+.discount .swiper-slide {
+    min-width: 240px;
+}
+
+.course-slide .card {
+    min-width: 480px;
+}
+
+.perf .info .txt,
+.discount .card .txt {
+    min-width: 0;
+}
+
+@media (max-width: 767px) {
+    .perf .slide {
+        min-width: 0;
+    }
+
+    .course-slide .card {
+        min-width: 0;
+    }
+}
+
+/* 카카오 지도 마커는 오버레이 안에서 자체 위치를 가짐 */
+#map .mk {
+    position: relative;
+    transform: none;
+}
+
+.footer .logo a {
+    display: inline-block;
+    line-height: 0;
+}
+
+.map-link {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 5;
+    padding: 8px 16px;
+    border-radius: 100px;
+    background: #fff;
+    border: 1px solid #ddd;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--text);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+}
+
+.map-link:hover {
+    background: var(--main);
+    border-color: var(--main);
+    color: #fff;
+}
+
+@media (max-width: 1199px) {
+    .map-link {
+        font-size: 18px;
+    }
+
+    .perf .btn-more {
+        margin-top: 56px;
+    }
+}
+
+@media (max-width: 767px) {
+    .map-link {
+        font-size: 20px;
+        top: 20px;
+        right: 20px;
+    }
+}

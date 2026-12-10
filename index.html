@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한국민속촌</title>
+
+    <!-- 폰트: Noto Serif KR(헤더~섹션) / Noto Sans KR(푸터) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- 라이브러리 CSS (Font Awesome / Swiper) -->
+    <link rel="stylesheet" href="./css/fontawesome.min.css">
+    <link rel="stylesheet" href="./css/swiper-bundle.min.css">
+    <!-- 내 스타일 -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <div class="wrap">
+
+        <!-- ===== header ===== -->
+        <header class="header">
+
+            <!-- 상단 공지 팝업 -->
+            <div class="popup">
+                <div class="inner">
+                    <p><i class="fa-solid fa-bullhorn"></i>한파·폭설 시 일부 야외 공연이 취소될 수 있어요. 방문 전 공연 시간표를 확인해주세요.</p>
+                    <div class="close">
+                        <label><input type="checkbox" id="popupToday"><span class="chk"></span>오늘하루 보지않기</label>
+                        <button type="button" class="btn-close" aria-label="공지 닫기"><i
+                                class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-box">
+                <div class="inner">
+                    <h1 class="logo">
+                        <a href="#">
+                            <img src="./img/logo_white.png" alt="한국민속촌" class="logo-w">
+                            <img src="./img/logo.png" alt="한국민속촌" class="logo-b">
+                        </a>
+                    </h1>
+
+                    <!-- PC 메뉴 : 메뉴를 추가/삭제 하려면 li 하나를 복사해서 사용하세요 -->
+                    <nav class="gnb">
+                        <ul>
+                            <li>
+                                <a href="#">즐길거리</a>
+                                <ul class="sub">
+                                    <li><a href="#">공연</a></li>
+                                    <li><a href="#">체험</a></li>
+                                    <li><a href="#">전시</a></li>
+                                    <li><a href="#">먹거리</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="#">이용권·요금</a>
+                                <ul class="sub">
+                                    <li><a href="#">이용권 안내</a></li>
+                                    <li><a href="#">할인 안내</a></li>
+                                    <li><a href="#">예매 방법</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="#">단체예약</a>
+                                <ul class="sub">
+                                    <li><a href="#">단체예약 안내</a></li>
+                                    <li><a href="#">예약 문의</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="#">이용 안내</a>
+                                <ul class="sub">
+                                    <li><a href="#">운영시간</a></li>
+                                    <li><a href="#">오시는 길</a></li>
+                                    <li><a href="#">편의시설</a></li>
+                                    <li><a href="#">자주 묻는 질문</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="#">한국민속촌 소개</a>
+                                <ul class="sub">
+                                    <li><a href="#">민속촌 소개</a></li>
+                                    <li><a href="#">연혁</a></li>
+                                    <li><a href="#">공지사항</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </nav>
+
+                    <a href="#" class="btn-ticket">예매하기</a>
+                    <button type="button" class="btn-menu" aria-label="전체 메뉴"><i class="fa-solid fa-bars"></i></button>
+                </div>
+                <!-- 메가메뉴 흰 배경 -->
+                <div class="bg"></div>
+            </div>
+        </header>
+
+        <!-- 태블릿/모바일 전체 메뉴 (햄버거 클릭 시) -->
+        <div class="menu-full">
+            <ul>
+                <li>
+                    <a href="#">즐길거리</a>
+                    <ul class="sub">
+                        <li><a href="#">공연</a></li>
+                        <li><a href="#">체험</a></li>
+                        <li><a href="#">전시</a></li>
+                        <li><a href="#">먹거리</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">이용권·요금</a>
+                    <ul class="sub">
+                        <li><a href="#">이용권 안내</a></li>
+                        <li><a href="#">할인 안내</a></li>
+                        <li><a href="#">예매 방법</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">단체예약</a>
+                    <ul class="sub">
+                        <li><a href="#">단체예약 안내</a></li>
+                        <li><a href="#">예약 문의</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">이용 안내</a>
+                    <ul class="sub">
+                        <li><a href="#">운영시간</a></li>
+                        <li><a href="#">오시는 길</a></li>
+                        <li><a href="#">편의시설</a></li>
+                        <li><a href="#">자주 묻는 질문</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">한국민속촌 소개</a>
+                    <ul class="sub">
+                        <li><a href="#">민속촌 소개</a></li>
+                        <li><a href="#">연혁</a></li>
+                        <li><a href="#">공지사항</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <a href="#" class="btn-ticket">예매하기</a>
+        </div>
+
+
+        <!-- ===== container ===== -->
+        <main class="container">
+
+            <!-- 01. visual -->
+            <section class="section visual">
+                <!-- 비주얼 슬라이드 3개 : 슬라이드를 추가하려면 .swiper-slide 하나를 복사하세요 -->
+                <div class="swiper visual-slide">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide" style="background-image:url(img/visual01.jpeg)">
+                            <div class="inner">
+                                <div class="tit">
+                                    <h2>천천히 걷는 하루, 한국민속촌</h2>
+                                    <p>계절마다 달라지는 마을에서 전통의 멋을 만나보세요</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide" style="background-image:url(img/visual02.jpeg)">
+                            <div class="inner">
+                                <div class="tit">
+                                    <h2>계절이 가장 먼저 닿는 곳</h2>
+                                    <p>사계절 내내 다른 얼굴로 맞이하는 한국민속촌</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide" style="background-image:url(img/visual03.jpeg)">
+                            <div class="inner">
+                                <div class="tit">
+                                    <h2>걷기만 해도 쉬어지는 곳</h2>
+                                    <p>푸른 숲과 돌담길 사이, 천천히 걷는 힐링 산책</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="inner vis-ui">
+                    <div class="visual-pg"></div>
+                    <div class="time">
+                        <div class="txt">
+                            <strong><i class="fa-regular fa-clock"></i>운영시간</strong>
+                            <span>평일 10:00 - 19:00<span class="slash"> / </span><br class="m-br">주말 10:00 - 19:00</span>
+                        </div>
+                        <a href="#" class="btn"><i class="fa-regular fa-calendar"></i>자세한 일정보기</a>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- 02. 이달의 공연 -->
+            <section class="section perf">
+                <div class="inner">
+                    <div class="green"></div>
+
+                    <!-- 제목 + 화살표 -->
+                    <h3 class="sec-tit">이달의 공연</h3>
+                    <div class="arrows">
+                        <button type="button" class="prev" aria-label="이전"><i
+                                class="fa-solid fa-arrow-left"></i></button>
+                        <button type="button" class="next" aria-label="다음"><i
+                                class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+
+                    <!-- 왼쪽 텍스트 (JS가 현재 슬라이드의 .txt 내용으로 교체) -->
+                    <div class="info"></div>
+
+                    <!-- 오른쪽 사진 슬라이드 : 공연을 추가하려면 li 하나를 복사하세요 -->
+                    <div class="track">
+                        <ul class="slide-list">
+                            <li class="slide">
+                                <a href="#" class="pic"><img src="./img/section01_01.jpeg" alt="풍물한가락"></a>
+                                <div class="txt">
+                                    <h4>풍물한가락</h4>
+                                    <p class="desc">아름답고 흥겨운 전통 가무악의 향연</p>
+                                    <p class="place"><i class="fa-solid fa-location-dot"></i>민속마을 37호 (공연장)</p>
+                                    <p class="date"><i class="fa-regular fa-clock"></i>월-목 11:30 / 16:00<br>금,토,일 및 공휴일
+                                        16:00</p>
+                                    <a href="#" class="btn-more">자세히보기</a>
+                                </div>
+                            </li>
+                            <li class="slide">
+                                <a href="#" class="pic"><img src="./img/section01_02.jpeg" alt="삼도판굿"></a>
+                                <div class="txt">
+                                    <h4>삼도판굿</h4>
+                                    <p class="desc">무아경에 빠져드는 신명의 가락</p>
+                                    <p class="place"><i class="fa-solid fa-location-dot"></i>민속마을 37호 (공연장)</p>
+                                    <p class="date"><i class="fa-regular fa-clock"></i>월-목 12:30 / 금,토,일 및 공휴일 12:00</p>
+                                    <a href="#" class="btn-more">자세히보기</a>
+                                </div>
+                            </li>
+                            <li class="slide">
+                                <a href="#" class="pic"><img src="./img/section01_03.jpeg" alt="백년가악"></a>
+                                <div class="txt">
+                                    <h4>백년가악</h4>
+                                    <p class="desc">우리나라 전통 혼례를 익살스럽게 표현한<br>50주년 특별 공연</p>
+                                    <p class="place"><i class="fa-solid fa-location-dot"></i>민속마을 37호 (공연장)</p>
+                                    <p class="date"><i class="fa-regular fa-clock"></i>월-목 11:30 / 16:00<br>금,토,일 및 공휴일
+                                        16:00</p>
+                                    <a href="#" class="btn-more">자세히보기</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 모바일 전용 더보기 -->
+                    <a href="#" class="btn-more-m">더보기<span class="plus"></span></a>
+                </div>
+            </section>
+
+
+            <!-- 03. 이달의 할인 : 카드를 추가하려면 swiper-slide li 를 복사하세요 -->
+            <section class="section discount">
+                <div class="inner">
+                    <div class="sec-head">
+                        <h3 class="sec-tit">이달의 할인</h3>
+                        <a href="#" class="more-arrow" aria-label="이달의 할인 전체보기"><i
+                                class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+
+                    <div class="swiper discount-slide">
+                        <ul class="swiper-wrapper">
+                            <li class="swiper-slide">
+                                <a href="#" class="card">
+                                    <div class="pic"><img src="./img/section02_01.png" alt=""></div>
+                                    <div class="txt">
+                                        <h4>수험생 할인</h4>
+                                        <p>수능 끝! 열심히 달려온 여러분을<br>응원합니다!</p>
+                                        <div class="price"><strong>15,000원</strong><span>(~2026.12.31)</span></div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li class="swiper-slide">
+                                <a href="#" class="card">
+                                    <div class="pic"><img src="./img/section02_02.png" alt=""></div>
+                                    <div class="txt">
+                                        <h4>생일 할인</h4>
+                                        <p>12월 탄생 고객님의 특별한 혜택!</p>
+                                        <div class="price"><strong>13,000원</strong><span>(~2026.12.31)</span></div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li class="swiper-slide">
+                                <a href="#" class="card">
+                                    <div class="pic"><img src="./img/section02_03.png" alt=""></div>
+                                    <div class="txt">
+                                        <h4>대중교통 할인</h4>
+                                        <p>대중교통 타고 할인도 받고,<br>탄소중립도 실천하고</p>
+                                        <div class="price"><strong>17,000원</strong><span>(~2027.01.31)</span></div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li class="swiper-slide">
+                                <a href="#" class="card">
+                                    <div class="pic"><img src="./img/section02_04.png" alt=""></div>
+                                    <div class="txt">
+                                        <h4>한복 할인</h4>
+                                        <p>한복 착용하고 오신 고객님 할인 혜택</p>
+                                        <div class="price"><strong>20,000원</strong><span>(~2027.01.31)</span></div>
+                                    </div>
+                                </a>
+                            </li>
+
+                            <li class="swiper-slide">
+                                <a href="#" class="card">
+                                    <div class="pic"><img src="./img/section02_05.png" alt=""></div>
+                                    <div class="txt">
+                                        <h4>단체 할인</h4>
+                                        <p>20인 이상 단체 방문 시<br>특별 요금을 드려요</p>
+                                        <div class="price"><strong>16,000원</strong><span>(~2027.03.31)</span></div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li class="swiper-slide">
+                                <a href="#" class="card">
+                                    <div class="pic"><img src="./img/section02_06.png" alt=""></div>
+                                    <div class="txt">
+                                        <h4>야간개장 할인</h4>
+                                        <p>불 밝힌 민속촌의 밤을<br>합리적으로 즐겨보세요</p>
+                                        <div class="price"><strong>18,000원</strong><span>(~2027.03.31)</span></div>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 진행바 + 화살표 + 일시정지 -->
+                    <div class="slide-ctrl">
+                        <div class="progress"></div>
+                        <div class="btns">
+                            <button type="button" class="prev" aria-label="이전"><i
+                                    class="fa-solid fa-chevron-left"></i></button>
+                            <button type="button" class="pause" aria-label="일시정지"><i
+                                    class="fa-solid fa-pause"></i></button>
+                            <button type="button" class="next" aria-label="다음"><i
+                                    class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- 모바일 전용 더보기 -->
+                    <a href="#" class="btn-more-m">더보기<span class="plus"></span></a>
+                </div>
+            </section>
+
+
+            <!-- 04. 추천코스 -->
+            <section class="section course">
+                <div class="inner">
+                    <div class="course-head">
+                        <h3 class="sec-tit">추천코스</h3>
+                        <!-- 탭 메뉴 : data-tab 번호 = 아래 course-data 의 번호 -->
+                        <ul class="tab tab-head">
+                            <li class="on"><button type="button" data-tab="0">대표 코스</button></li>
+                            <li><button type="button" data-tab="1">아이와 함께</button></li>
+                            <li><button type="button" data-tab="2">사진 명소</button></li>
+                            <li><button type="button" data-tab="3">먹거리 장터</button></li>
+                        </ul>
+                        <div class="arrows">
+                            <button type="button" class="prev" aria-label="이전"><i
+                                    class="fa-solid fa-arrow-left"></i></button>
+                            <button type="button" class="next" aria-label="다음"><i
+                                    class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-body">
+                    <div class="inner">
+                        <!-- 코스 카드 슬라이드 (JS가 아래 course-data 로 채움) -->
+                        <div class="swiper course-slide">
+                            <div class="swiper-wrapper"></div>
+                        </div>
+                    </div>
+
+                    <!-- 모바일 : 지도 위에 올라가는 탭 (위 tab-head 와 같은 내용) -->
+                    <ul class="tab tab-map">
+                        <li class="on"><button type="button" data-tab="0">대표 코스</button></li>
+                        <li><button type="button" data-tab="1">아이와 함께</button></li>
+                        <li><button type="button" data-tab="2">사진 명소</button></li>
+                        <li><button type="button" data-tab="3">먹거리 장터</button></li>
+                    </ul>
+
+                    <!-- 지도 -->
+                    <div class="map-wrap">
+                        <div id="map"></div>
+                        <a href="https://naver.me/x8tpn3OO" target="_blank" rel="noopener" class="map-link">네이버 지도에서 위치
+                            확인하기</a>
+                        <!-- 카카오 지도가 안 뜰 때 보이는 안내 (지도가 뜨면 자동으로 숨김) -->
+                        <div class="map-msg">
+                            <p>카카오 지도를 불러오지 못했어요.<br>index.html 의 <b>YOUR_KAKAO_KEY</b> 와 카카오 개발자 사이트의 Web 도메인 등록을
+                                확인하세요.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!--
+                ★ 코스 데이터 (여기만 고치면 카드/지도 마커가 바뀝니다)
+                - li 하나 = 카드 1개 = 지도 마커 1개 (번호는 위에서부터 01, 02 ... 탭마다 1부터 시작)
+                - data-x / data-y : 지도 위 위치 (%) — 왼쪽에서 오른쪽 순서로 01, 02 ... 번호가 자동으로 붙습니다
+                - 지도 좌표는 data-x/data-y 로 대략 계산됩니다. (01, 02 ... 순서가 왼쪽→오른쪽이 되도록 x 값을 점점 크게)
+                  정확한 위치로 쓰고 싶으면 (지도를 클릭하면 F12 콘솔에 좌표가 나옵니다) li 에 data-lat="37.2588" data-lng="127.1186" 을 직접 적으세요.
+            -->
+                <div class="course-data">
+                    <!-- 탭 0 -->
+                    <ul data-tab="0">
+                        <li data-x="12" data-y="40">
+                            <h4>북부지방민가</h4>
+                            <p>ㅁ자 형태로 배치하여 바람을 막고 지붕을 낮게 만들어 뒤집힙을 방지하는 등 추운 겨울을 나기 위한 생활 지혜가 반영된 이 가옥은 안남도 안주군 신안주면 운학리에
+                                있던 민가를 복원한 것 입니다.</p>
+                            <img src="./img/section03_01.jpeg" alt="">
+                        </li>
+                        <li data-x="28" data-y="62">
+                            <h4>염색천거리</h4>
+                            <p>오색빛 비단 천이 길게 드리워진 거리에서 하늘하늘 흩날리는 염색천과 함께 특별한 인생샷을 남겨보세요.</p>
+                            <img src="./img/section03_02.jpeg" alt="">
+                        </li>
+                        <li data-x="42" data-y="38">
+                            <h4>남부지방대가</h4>
+                            <p>솟을대문을 지나 조선시대 양반가옥에 들어서면, 대문 옆에 하인들이 머무는 문간방이 있고, 왼쪽으로 사랑채, 안채, 광채가 차례로 자리하며 전용 우물도 마련되어
+                                있습니다.</p>
+                            <img src="./img/section03_03.jpeg" alt="">
+                        </li>
+                        <li data-x="58" data-y="60">
+                            <h4>관아(곤장체험)</h4>
+                            <p>오늘 날의 관청에 해당하며 관리들이 행정을 보던 건물로 경기도 용인시의 옛지명인 용구현의 관아를 재현해 둔 장소 입니다.</p>
+                            <img src="./img/section03_04.jpeg" alt="">
+                        </li>
+                        <li data-x="72" data-y="34">
+                            <h4>양반가</h4>
+                            <p>조선시대 양반이 지을 수 있는 최대 규모인 아흔아홉 칸 대저택으로, 수원 남창동에서 옮겨온 역사 깊은 가옥이며 한국전쟁 때는 수원지방법원으로도 사용된 의미 있는
+                                장소입니다.</p>
+                            <img src="./img/section03_05.jpeg" alt="">
+                        </li>
+                        <li data-x="87" data-y="56">
+                            <h4>장터</h4>
+                            <p>다양한 전통 먹거리와 간식들이 모여 있어 관람 중 든든하게 허기를 채우기 좋으며, 가족과 친구 모두가 함께 즐기기 좋은 장소입니다.</p>
+                            <img src="./img/section03_06.jpeg" alt="">
+                        </li>
+                    </ul>
+                    <!-- 탭 1 -->
+                    <ul data-tab="1">
+                        <li data-x="12" data-y="58">
+                            <h4>길목곳간</h4>
+                            <p>다양한 간식으로 가볍게 허기를 달래며 즐거운 민속촌 탐방을 시작해 보세요.</p>
+                            <img src="./img/section03_07.jpeg" alt="">
+                        </li>
+                        <li data-x="28" data-y="36">
+                            <h4>놀이마을</h4>
+                            <p>현대 놀이기구가 한자리에 모인 공간으로 전통 체험 사이 잠시 쉬며 신나는 놀이기구로 재미와 추억을 쌓기에 안성맞춤인 장소입니다.</p>
+                            <img src="./img/section03_08.jpeg" alt="">
+                        </li>
+                        <li data-x="42" data-y="60">
+                            <h4>민속반점</h4>
+                            <p>깊은 중화의 맛과 옛 추억이 살아 숨 쉬는 민속반점에서 다양한 중화요리를 정성껏 맛보실 수 있습니다.</p>
+                            <img src="./img/section03_09.jpeg" alt="">
+                        </li>
+                        <li data-x="58" data-y="40">
+                            <h4>그네터</h4>
+                            <p>옛 선조들이 즐기던 전통 민속놀이를 직접 체험해 보실 수 있습니다.</p>
+                            <img src="./img/section03_10.jpeg" alt="">
+                        </li>
+                        <li data-x="72" data-y="64">
+                            <h4>상설체험장</h4>
+                            <p>테마가 바뀌는 상설체험장과, 바로 옆 간식집까지 함께 즐겨보세요.</p>
+                            <img src="./img/section03_11.jpeg" alt="">
+                        </li>
+                        <li data-x="87" data-y="42">
+                            <h4>카페 다락방</h4>
+                            <p>기와지붕 한옥에서 전통차와 커피를 즐길 수 있는 아늑한 카페 다락방입니다.</p>
+                            <img src="./img/section03_12.jpeg" alt="">
+                        </li>
+                    </ul>
+                    <!-- 탭 2 -->
+                    <ul data-tab="2">
+                        <li data-x="12" data-y="36">
+                            <h4>공방거리</h4>
+                            <p>대나무, 탈, 짚신, 국악기, 유기, 부채 공방 등에서 장인의 손길로 탄생한 전통 수공예 작품들을 만나볼 수 있습니다.</p>
+                            <img src="./img/section03_13.jpeg" alt="">
+                        </li>
+                        <li data-x="28" data-y="58">
+                            <h4>완향루</h4>
+                            <p>향기를 즐기는 곳이라는 의미를 가지고 있는 완향루는 자연 속 풍류를 즐기기 위해 지은 오늘날의 별장입니다.</p>
+                            <img src="./img/section03_14.jpeg" alt="">
+                        </li>
+                        <li data-x="42" data-y="42">
+                            <h4>서낭당</h4>
+                            <p>마을 입구나 고갯마루에 세워진 신성한 공간으로, 마을 수호신인 서낭을 모셨습니다. 오방색 천을 나무에 걸어 잡귀를 막고 마을의 평안을 기원하던 우리 조상들의
+                                신앙 장소였습니다.</p>
+                            <img src="./img/section03_15.jpeg" alt="">
+                        </li>
+                        <li data-x="58" data-y="64">
+                            <h4>선비집</h4>
+                            <p>조선시대 선비의 삶과 정신을 담아 재현한 집으로, ㅁ자형 본채 중심에 사랑채를 두고 2층 구조의 별채, 정자와 연못, 사당까지 갖춘 소박하고 조용한 공간에서
+                                선비의 학문과 정신을 되새겨볼 수 있습니다.</p>
+                            <img src="./img/section03_16.jpeg" alt="">
+                        </li>
+                        <li data-x="72" data-y="38">
+                            <h4>서원</h4>
+                            <p>오늘날의 중·고등학교에 해당하며, 각 지역의 뛰어난 학자들이 서당에서 기초 학문을 배운 학생들을 모아 훌륭한 인재로 키우기 위해 세운 학교입니다.</p>
+                            <img src="./img/section03_17.jpeg" alt="">
+                        </li>
+                        <li data-x="87" data-y="60">
+                            <h4>굴피귀틀집</h4>
+                            <p>나무가 많은 산간지역에서 주로 지어진 집으로, 통나무를 겹겹이 쌓아 벽을 만들고 굴피로 지붕을 이은 구조입니다. 짧은 기간에 쉽게 지을 수 있어 화전민들이 많이
+                                사용했습니다.</p>
+                            <img src="./img/section03_18.jpeg" alt="">
+                        </li>
+                    </ul>
+                    <!-- 탭 3 -->
+                    <ul data-tab="3">
+                        <li data-x="12" data-y="62">
+                            <h4>길목집</h4>
+                            <p>길목집은 한국민속촌 입구에서 바로 마주할 수 있는 전통 한식당으로, 지곡천 수변을 따라 펼쳐진 맑고 평화로운 자연 풍경 속에서 식사를 즐길 수 있는 장소입니다.
+                            </p>
+                            <img src="./img/section03_19.jpeg" alt="">
+                        </li>
+                        <li data-x="28" data-y="40">
+                            <h4>한약방</h4>
+                            <p>한옥 카페 한약방은 실제 전통 한옥을 그대로 살려 꾸며진, 고요한 쉼과 따뜻한 차 한 잔이 함께하는 특별한 공간입니다. 오랜 시간 정성스럽게 달여낸 한방차 한
+                                잔에는 우리 조상들의 지혜와 따뜻한 정성이 담겨 있어, 마시는 순간 마음까지 편안해지는 휴식을 선사합니다.</p>
+                            <img src="./img/section03_20.jpeg" alt="">
+                        </li>
+                        <li data-x="42" data-y="58">
+                            <h4>장터곳간</h4>
+                            <p>전통적인 간식을 즐길 수 있는 장터 곳간입니다. 장터 옆에 자리한 이곳에서는 옛날 핫도그, 닭강정, 미숫가루(계절메뉴) 등 전통의 맛을 현대적인 입맛에 맞게
+                                재현한 다양한 주전부리를 즐기실 수 있습니다.</p>
+                            <img src="./img/section03_21.jpeg" alt="">
+                        </li>
+                        <li data-x="58" data-y="36">
+                            <h4>길목곳간</h4>
+                            <p>아이부터 어른까지 누구나 간편하게 즐길 수 있는 다양한 주전부리가 준비되어 있어 민속촌 탐방의 시작을 더욱 즐겁고 풍성하게 만들어줍니다. 여유로운 관람의
+                                첫걸음과 마지막, 길목곳간에서 맛있게 채워보세요.</p>
+                            <img src="./img/section03_22.jpeg" alt="">
+                        </li>
+                        <li data-x="72" data-y="60">
+                            <h4>카페 다락방</h4>
+                            <p>기와지붕 아래 조용한 쉼이 머무는 공간, 한옥의 멋과 사계절 자연 풍경이 어우러진 특별한 카페 다락방입니다. 편안한 의자 좌석과 신발을 벗고 다리를 편히 뻗을
+                                수 있는 전통 좌식 공간, 두 가지 좌석 스타일을 취향에 맞게 선택하실 수 있어 여유로운 시간을 즐기실 수 있습니다.</p>
+                            <img src="./img/section03_23.jpeg" alt="">
+                        </li>
+                        <li data-x="87" data-y="44">
+                            <h4>장터</h4>
+                            <p>한국민속촌 장터는 조선 시대 장터의 생생한 분위기와 전통 음식의 맛을 함께 느낄 수 있는 특별한 공간입니다. 가마솥에서 정성껏 끓여낸 따끈한 국밥, 갓 부쳐낸
+                                고소한 전, 아이부터 어른까지 좋아하는 달콤한 전통 엿까지, 오랜 시간 이어져온 우리 음식의 깊은 맛을 그대로 즐기실 수 있습니다.</p>
+                            <img src="./img/section03_24.jpeg" alt="">
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+
+            <!-- ===== footer ===== -->
+            <footer class="footer">
+                <div class="inner">
+                    <div class="top">
+                        <div class="logo"><a href="#"><img src="./img/logo_white.png"
+                                    alt="한국민속촌"></a><strong>조원관광진흥(주)</strong></div>
+                        <ul class="links">
+                            <li><a href="#">회사소개</a></li>
+                            <li><a href="#">이용약관</a></li>
+                            <li class="bold"><a href="#">개인정보 처리방침</a></li>
+                            <li><a href="#">전자금융거래 기본약관</a></li>
+                            <li><a href="#">이메일무단수집거부</a></li>
+                        </ul>
+                    </div>
+                    <div class="info">
+                        <p><span>주소: 경기도 용인시 기흥구 민속촌로 90 (보라동)</span><span>대표번호: 031-288-0000</span><span>개인정보관리책임자:
+                                info@ikfv.co.kr</span></p>
+                        <p><span>사업자 등록번호: 135-81-05111</span><span>통신판매 신고번호: 2020-용인기흥-2438</span><span>대표자:
+                                정원석</span></p>
+                        <p class="notice-txt">조원관광진흥(주)는 통신판매중개자이며, 통신판매의 당사자가 아닙니다. 본 한국민속촌 사이트에서 제3자(판매자)가 판매하는 상품 및
+                            거래에 관한 의무와 책임은 판매자에게 있습니다.</p>
+                        <p class="copy">© 2025 KoreanFolkVillage. All Right Reserved.</p>
+                    </div>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- 네이버 지도 : YOUR_CLIENT_ID 를 네이버 클라우드 플랫폼에서 발급받은 Client ID 로 바꾸세요 -->
+    <!-- 카카오 지도 : YOUR_KAKAO_KEY 를 카카오 개발자 사이트의 JavaScript 키로 바꾸세요 -->
+    <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=73f56b695fe2a72246b64085863fcb88&autoload=false"></script>
+    <script src="./js/jquery-1.12.4.min.js"></script>
+    <script src="./js/swiper-bundle.min.js"></script>
+    <script src="./js/script.js"></script>
+</body>
+
+</html>
