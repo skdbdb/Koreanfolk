@@ -136,7 +136,7 @@ i {
 /* 모바일 : 피그마 시안 가로 767px 기준 값 */
 @media (max-width: 767px) {
     :root {
-        --header-h: 72px;
+        --header-h: 80px;
         --fs-h1: 56px;
         --fs-visual-p: 18px;
         --visual-btn-w: 186px;
@@ -530,7 +530,7 @@ i {
 .menu-full>ul>li>a {
     display: block;
     padding: 24px 0;
-    font-size: var(--fs-md);
+    font-size: 28px;
     font-weight: 700;
     position: relative;
 }
@@ -564,7 +564,7 @@ i {
 .menu-full .sub li a {
     display: block;
     padding: 8px 0;
-    font-size: var(--fs-sm);
+    font-size: 20px;
     color: var(--text-sub);
 }
 
@@ -678,6 +678,10 @@ i {
 @media (max-width: 767px) {
     .visual .vis-ui .visual-pg.swiper-pagination-bullets {
         bottom: 164px;
+    }
+
+    .header .logo img {
+        height: 64px;
     }
 }
 
@@ -1892,10 +1896,10 @@ i {
 @media (max-width: 767px) {
     .header .btn-ticket {
         width: auto;
-        height: 56px;
+        height: 48px;
         padding: 0 28px;
         border-radius: 28px;
-        font-size: 22px;
+        font-size: 20px;
         margin-right: 24px;
     }
 
@@ -1909,7 +1913,6 @@ i {
         display: none;
     }
 
-    /* 시안은 한 줄 : 줄바꿈 하고 싶으면 이 줄을 지우세요 */
 
     /* 공지 : 체크박스 없이 X 만 */
     .header .popup .close label {
@@ -1937,7 +1940,7 @@ i {
     }
 
     .visual .time .txt strong {
-        font-size: 18px;
+        font-size: 20px;
     }
 
     .visual .time .txt strong i {
@@ -2025,7 +2028,7 @@ i {
         background: #fff;
         border: 0;
         border-radius: 10px;
-        box-shadow: 0 0 16px rgba(0, 0, 0, .1);
+        box-shadow: 0 0 16px rgba(0, 0, 0, 0.1);
         overflow: hidden;
     }
 
@@ -2208,6 +2211,10 @@ i {
         width: 100%;
         bottom: 20px;
         padding: 0;
+    }
+
+    .course .course-data p {
+        font-size: 18px
     }
 
     .map-wrap {
