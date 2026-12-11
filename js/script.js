@@ -14,7 +14,9 @@
    0. 설정값 (여기만 고치면 됩니다)
    ---------------------------------------------------------- */
 // 카카오 지도 JavaScript 키는 index.html 맨 아래 <script src="...sdk.js?appkey=YOUR_KAKAO_KEY"> 의 YOUR_KAKAO_KEY 를 바꾸세요.
-var MAP_LEVEL = 3;                        // 지도 고정 배율 (숫자가 작을수록 확대 / 확대·축소는 막혀 있음)
+var MAP_LEVEL = 3;                        // 처음 보이는 배율 (숫자가 작을수록 확대)
+var MAP_MIN_LEVEL = 1;                    // 가장 많이 확대되는 단계 (숫자가 작을수록 확대)
+var MAP_MAX_LEVEL = 5;                    // 가장 많이 축소되는 단계
 var MAP_CENTER = { lat: 37.2588, lng: 127.1186 };   // 지도 중심 좌표 (한국민속촌)
 var MAP_SPAN = { lng: 0.0066, lat: 0.0030 };        // data-x / data-y (0~100%) 가 덮는 범위 (좌표 변환용, li 에 data-lat / data-lng 를 쓰면 무시됨)
 var TABLET = 1199;                        // 태블릿 브레이크포인트
@@ -60,11 +62,11 @@ $(function () {
     var today = new Date().toISOString().slice(0, 10);
     try {
         if (localStorage.getItem('hidePopup') === today) { $header.addClass('popup-off'); $('body').addClass('popup-off'); }
-    } catch (e) {}
+    } catch (e) { }
 
     $('.popup .btn-close').on('click', function () {
         if ($('#popupToday').is(':checked')) {
-            try { localStorage.setItem('hidePopup', today); } catch (e) {}
+            try { localStorage.setItem('hidePopup', today); } catch (e) { }
         }
         $header.addClass('popup-off');
         $('body').addClass('popup-off');
@@ -188,6 +190,7 @@ $(function () {
     var wheelDelta = 0;
     document.addEventListener('wheel', function (e) {
         if (!$('body').hasClass('fullpage')) return;
+        if ($(e.target).closest('#map').length) { e.preventDefault(); return; }   // 지도 위에서 휠 = 지도 확대·축소 (페이지는 안 넘어감)
         e.preventDefault();
         if (locked || Math.abs(e.deltaY) < 8) return;
         var dir = e.deltaY > 0 ? 1 : -1;
@@ -386,7 +389,7 @@ $(function () {
        - 탭 클릭 → .course-data 의 해당 ul 로 카드/마커 교체
        - PC : 왼쪽 세로 슬라이드 / 태블릿·모바일 : 하단 가로 카드 슬라이드
        - 숫자(마커) 클릭 또는 카드 클릭 → 해당 카드로 이동
-       - 지도는 확대/축소 불가
+       - 지도는 + / - 버튼, 휠, 핀치로 확대/축소 가능
        ---------------------------------------------------------- */
     var courseSwiper = null;
     var courseTab = 0;
@@ -465,6 +468,17 @@ $(function () {
         if (courseMode === 'v') {
             courseSwiper.on('slideChange', function () {
                 if (!courseSwiper.__prog) { setCourseOn(courseSwiper.activeIndex); }
+            });
+        } else {
+            // 태블릿/모바일 : 드래그를 놓으면 클릭했을 때와 똑같이 → 그 카드가 가운데로 오고 + 선택되고 + 지도도 이동
+            var startT = 0;
+            courseSwiper.on('touchStart', function () { startT = courseSwiper.translate; });
+            courseSwiper.on('touchEnd', function () {
+                var diff = courseSwiper.translate - startT;                 // 왼쪽으로 밀면 음수
+                if (Math.abs(diff) < 30) return;                            // 클릭(거의 안 움직임)은 카드 click 이벤트가 처리
+                var step = Math.max(1, Math.round(Math.abs(diff) / 670));   // 카드 1장 폭(650 + 간격 20) 기준
+                var to = courseCur + (diff < 0 ? step : -step);
+                setTimeout(function () { goCourse(to); }, (courseSwiper.params.speed || 300) + 100);   // 스와이퍼 자체 정렬이 끝난 뒤 가운데로 맞춤
             });
         }
     }
@@ -558,11 +572,21 @@ $(function () {
             level: MAP_LEVEL,
             disableDoubleClickZoom: true
         });
-        map.setZoomable(false);                                     // 휠 / 핀치 확대·축소 막기
-        try { map.setMinLevel(MAP_LEVEL); map.setMaxLevel(MAP_LEVEL); } catch (e) { }   // 배율 고정
+        map.setZoomable(true);                                      // 휠 / 핀치 확대·축소 가능
+        try { map.setMinLevel(MAP_MIN_LEVEL); map.setMaxLevel(MAP_MAX_LEVEL); } catch (e) { }   // 확대·축소 범위
         // 좌표를 찾을 때 : 지도를 클릭하면 F12 콘솔에 li 에 붙일 좌표가 나옵니다
+        // 현재 탭의 카드 순서대로(1번 → 6번) 지도를 클릭하면, 6개가 모이면 li 에 붙일 좌표가 한 번에 정리돼 나옵니다
+        var picked = [], pickedTab = -1;
         kakao.maps.event.addListener(map, 'click', function (e) {
-            console.log('data-lat="' + e.latLng.getLat().toFixed(6) + '" data-lng="' + e.latLng.getLng().toFixed(6) + '"');
+            if (pickedTab !== courseTab) { picked = []; pickedTab = courseTab; }
+            var lat = e.latLng.getLat().toFixed(6), lng = e.latLng.getLng().toFixed(6);
+            var i = picked.length;
+            if (i >= courseItems.length) { picked = []; i = 0; }
+            picked.push('data-lat="' + lat + '" data-lng="' + lng + '"');
+            console.log((i + 1) + '번 ' + courseItems[i].name + ' → data-lat="' + lat + '" data-lng="' + lng + '"');
+            if (picked.length === courseItems.length) {
+                console.log('--- 탭 ' + courseTab + ' 전체 (순서대로 각 li 에 붙여넣기) ---\n' + picked.join('\n'));
+            }
         });
         $('.map-wrap').addClass('ready');
         buildMarkers();
@@ -589,7 +613,7 @@ $(function () {
             // PC ↔ 태블릿 전환 시 추천코스 슬라이드 방향 다시 만들기
             if (pcChanged) { var cur = courseCur; buildCourseSlides(); buildMarkers(); goCourse(cur, true); }
             else if (courseSwiper) { courseSwiper.update(); }
-            
+
             discountSwiper.update();
         }, 120);
     });
