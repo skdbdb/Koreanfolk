@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한국민속촌</title>
+
+    <!-- 폰트: Noto Serif KR(헤더~섹션) / Noto Sans KR(푸터) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- 라이브러리 CSS (Font Awesome / Swiper) -->
+    <link rel="stylesheet" href="./css/fontawesome.min.css">
+    <link rel="stylesheet" href="./css/swiper-bundle.min.css">
+    <!-- 내 스타일 -->
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/sub.css">
+</head>
+
+<body>
+    <div class="wrap sub">
+        <!-- ===== header ===== -->
+        <header class="header solid">
+
+            <!-- 상단 공지 팝업 -->
+            <div class="popup">
+                <div class="inner">
+                    <p><i class="fa-solid fa-bullhorn"></i>한파·폭설 시 일부 야외 공연이 취소될 수 있어요. 방문 전 공연 시간표를 확인해주세요.</p>
+                    <div class="close">
+                        <label><input type="checkbox" id="popupToday"><span class="chk"></span>오늘하루 보지않기</label>
+                        <button type="button" class="btn-close" aria-label="공지 닫기"><i
+                                class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-box">
+                <div class="inner">
+                    <h1 class="logo">
+                        <a href="./index.html">
+                            <img src="./img/logo_white.png" alt="한국민속촌" class="logo-w">
+                            <img src="./img/logo.png" alt="한국민속촌" class="logo-b">
+                        </a>
+                    </h1>
+
+                    <!-- PC 메뉴 : 메뉴를 추가/삭제 하려면 li 하나를 복사해서 사용하세요 -->
+                    <nav class="gnb">
+                        <ul>
+                            <li>
+                                <a href="#">즐길거리</a>
+                                <ul class="sub">
+                                    <li><a href="#">공연</a></li>
+                                    <li><a href="#">체험</a></li>
+                                    <li><a href="#">전시</a></li>
+                                    <li><a href="#">먹거리</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="#">이용권·요금</a>
+                                <ul class="sub">
+                                    <li class="subpage"><a href="./ticket.html">이용권 안내</a></li>
+                                    <li><a href="#">할인 안내</a></li>
+                                    <li><a href="#">예매 방법</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="#">단체예약</a>
+                                <ul class="sub">
+                                    <li><a href="#">단체예약 안내</a></li>
+                                    <li><a href="#">예약 문의</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="#">이용 안내</a>
+                                <ul class="sub">
+                                    <li class="subpage"><a href="./times.html">운영시간</a></li>
+                                    <li><a href="#">오시는 길</a></li>
+                                    <li><a href="#">편의시설</a></li>
+                                    <li><a href="#">자주 묻는 질문</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="#">한국민속촌 소개</a>
+                                <ul class="sub">
+                                    <li><a href="#">민속촌 소개</a></li>
+                                    <li><a href="#">연혁</a></li>
+                                    <li><a href="#">공지사항</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </nav>
+
+                    <a href="#" class="btn-ticket">예매하기</a>
+                    <button type="button" class="btn-menu" aria-label="전체 메뉴"><i class="fa-solid fa-bars"></i></button>
+                </div>
+                <!-- 메가메뉴 흰 배경 -->
+                <div class="bg"></div>
+            </div>
+        </header>
+
+        <!-- 태블릿/모바일 전체 메뉴 (햄버거 클릭 시) -->
+        <div class="menu-full">
+            <ul>
+                <li>
+                    <a href="#">즐길거리</a>
+                    <ul class="sub">
+                        <li><a href="#">공연</a></li>
+                        <li><a href="#">체험</a></li>
+                        <li><a href="#">전시</a></li>
+                        <li><a href="#">먹거리</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">이용권·요금</a>
+                    <ul class="sub">
+                        <li class="subpage"><a href="./ticket.html">이용권 안내</a></li>
+                        <li><a href="#">할인 안내</a></li>
+                        <li><a href="#">예매 방법</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">단체예약</a>
+                    <ul class="sub">
+                        <li><a href="#">단체예약 안내</a></li>
+                        <li><a href="#">예약 문의</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">이용 안내</a>
+                    <ul class="sub">
+                        <li class="subpage"><a href="./times.html">운영시간</a></li>
+                        <li><a href="#">오시는 길</a></li>
+                        <li><a href="#">편의시설</a></li>
+                        <li><a href="#">자주 묻는 질문</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">한국민속촌 소개</a>
+                    <ul class="sub">
+                        <li><a href="#">민속촌 소개</a></li>
+                        <li><a href="#">연혁</a></li>
+                        <li><a href="#">공지사항</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <a href="#" class="btn-ticket">예매하기</a>
+        </div>
+
+        <p class="test">이용권 안내 페이지 입니다</p>
+
+        <!-- ===== footer ===== -->
+        <footer class="footer">
+            <div class="inner">
+                <div class="top">
+                    <div class="logo"><a href="./index.html"><img src="./img/logo_white.png"
+                                alt="한국민속촌"></a><strong>조원관광진흥(주)</strong></div>
+                    <ul class="links">
+                        <li><a href="#">회사소개</a></li>
+                        <li><a href="#">이용약관</a></li>
+                        <li class="bold"><a href="#">개인정보 처리방침</a></li>
+                        <li><a href="#">전자금융거래 기본약관</a></li>
+                        <li><a href="#">이메일무단수집거부</a></li>
+                    </ul>
+                </div>
+                <div class="info">
+                    <p><span>주소: 경기도 용인시 기흥구 민속촌로 90 (보라동)</span><span>대표번호: 031-288-0000</span><span>개인정보관리책임자:
+                            info@ikfv.co.kr</span></p>
+                    <p><span>사업자 등록번호: 135-81-05111</span><span>통신판매 신고번호: 2020-용인기흥-2438</span><span>대표자:
+                            정원석</span></p>
+                    <p class="notice-txt">조원관광진흥(주)는 통신판매중개자이며, 통신판매의 당사자가 아닙니다. 본 한국민속촌 사이트에서 제3자(판매자)가 판매하는 상품 및
+                        거래에 관한 의무와 책임은 판매자에게 있습니다.</p>
+                    <p class="copy">© 2025 KoreanFolkVillage. All Right Reserved.</p>
+                </div>
+            </div>
+        </footer>
+
+        </main>
+    </div>
+
+    <!-- 네이버 지도 : YOUR_CLIENT_ID 를 네이버 클라우드 플랫폼에서 발급받은 Client ID 로 바꾸세요 -->
+    <!-- 카카오 지도 : YOUR_KAKAO_KEY 를 카카오 개발자 사이트의 JavaScript 키로 바꾸세요 -->
+    <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=73f56b695fe2a72246b64085863fcb88&autoload=false"></script>
+    <script src="./js/jquery-1.12.4.min.js"></script>
+    <script src="./js/swiper-bundle.min.js"></script>
+    <script src="./js/base.js"></script>
+    <script src="./js/sub.js"></script>
+</body>
+
+</html>

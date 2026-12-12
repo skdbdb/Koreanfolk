@@ -1,28 +1,24 @@
 /* ==========================================================
-   한국민속촌 리디자인  script.js  (jQuery 1.12.4 + Swiper 8)
+   한국민속촌 리디자인  main.js  (메인페이지 index.html 전용 : jQuery 1.12.4 + Swiper 8)
+   - common.js 다음에 불러오세요.  (서브페이지에서는 불러오지 마세요)
    목차
    0. 설정값
-   1. 상단 공지 팝업
-   2. header (메가메뉴 / 전체메뉴 / 색상 변경)
-   3. 풀페이지 스크롤 (PC 1200px 이상)
-   4. 이달의 공연 슬라이드
-   5. 이달의 할인 슬라이드
-   6. 추천코스 (탭 / 슬라이드 / 지도)
+   1. header 색 변경 / 맨 위로 버튼
+   2. 풀페이지 스크롤 (PC 1200px 이상)
+   3. 이달의 공연 슬라이드
+   4. 메인 비주얼 / 이달의 할인 슬라이드
+   5. 추천코스 (탭 / 슬라이드 / 지도)
    ========================================================== */
 
 /* ----------------------------------------------------------
    0. 설정값 (여기만 고치면 됩니다)
    ---------------------------------------------------------- */
 // 카카오 지도 JavaScript 키는 index.html 맨 아래 <script src="...sdk.js?appkey=YOUR_KAKAO_KEY"> 의 YOUR_KAKAO_KEY 를 바꾸세요.
-var MAP_LEVEL = 3;                        // 지도 고정 배율 (숫자가 작을수록 확대 / 확대·축소는 막혀 있음)
+var MAP_LEVEL = 3;                        // 처음 보이는 배율 (숫자가 작을수록 확대)
+var MAP_MIN_LEVEL = 1;                    // 가장 많이 확대되는 단계 (숫자가 작을수록 확대)
+var MAP_MAX_LEVEL = 5;                    // 가장 많이 축소되는 단계
 var MAP_CENTER = { lat: 37.2588, lng: 127.1186 };   // 지도 중심 좌표 (한국민속촌)
 var MAP_SPAN = { lng: 0.0066, lat: 0.0030 };        // data-x / data-y (0~100%) 가 덮는 범위 (좌표 변환용, li 에 data-lat / data-lng 를 쓰면 무시됨)
-var TABLET = 1199;                        // 태블릿 브레이크포인트
-var MOBILE = 767;                         // 모바일 브레이크포인트
-
-function isPC() { return window.innerWidth > TABLET; }
-function isMobile() { return window.innerWidth <= MOBILE; }
-
 
 // 새로고침 시 브라우저가 이전 스크롤 위치를 복원해서 풀페이지가 어긋나는 것을 방지
 if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
@@ -30,62 +26,13 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
 $(function () {
 
     var $header = $('.header');
-
-    /* ----------------------------------------------------------
-       화면 비율 맞추기
-       피그마 시안은 모바일 767px / 태블릿 1199px 기준으로 그려져 있어서,
-       실제 화면이 그보다 좁으면 (예: 폰 390px) 시안 그대로의 비율로 전체를 줄여서 보여줍니다.
-       → 글자 크기, 카드 크기, 줄바꿈이 시안과 똑같이 나옵니다.
-       ---------------------------------------------------------- */
-    var DESIGN_MOBILE = 767, DESIGN_TABLET = 1199;
-    // 폰/태블릿(터치 기기)은 meta viewport 로 가로폭을 시안 크기로 고정 → 지도 같은 외부 기능이 안전함
-    var isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
-    if (isTouch) {
-        var sw = Math.min(screen.width, screen.height);
-        var vw = sw <= MOBILE ? DESIGN_MOBILE : (sw <= TABLET ? DESIGN_TABLET : 0);
-        if (vw) { $('meta[name="viewport"]').attr('content', 'width=' + vw + ', user-scalable=no'); }
-    }
-    window.__zoom = 1;
-    function setScale() {
-        var w = window.innerWidth, base = (w <= MOBILE) ? DESIGN_MOBILE : (w <= TABLET ? DESIGN_TABLET : 0);
-        window.__zoom = base ? (w / base) : 1;
-        $('.wrap').css('zoom', base ? (w / base) : '');   // 터치 기기는 위 meta viewport 로 이미 맞춰져서 배율이 1이 됩니다
-    }
-    setScale();
     window.scrollTo(0, 0);
 
-    /* ----------------------------------------------------------
-       1. 상단 공지 팝업
-       ---------------------------------------------------------- */
-    var today = new Date().toISOString().slice(0, 10);
-    try {
-        if (localStorage.getItem('hidePopup') === today) { $header.addClass('popup-off'); $('body').addClass('popup-off'); }
-    } catch (e) {}
-
-    $('.popup .btn-close').on('click', function () {
-        if ($('#popupToday').is(':checked')) {
-            try { localStorage.setItem('hidePopup', today); } catch (e) {}
-        }
-        $header.addClass('popup-off');
-        $('body').addClass('popup-off');
-    });
-
 
     /* ----------------------------------------------------------
-       2. header
+       1. header 색 변경
+       (메가메뉴 / 전체메뉴 / 팝업은 common.js)
        ---------------------------------------------------------- */
-    // PC : 메뉴(ul>li)에 마우스를 올리면 메가메뉴가 내려오고,
-    //      .sub>li 를 포함한 li 영역 밖으로 마우스가 나가면 올라갑니다. (메가메뉴 흰 배경은 영역에 포함 X)
-    var closeTm;
-    $('.gnb > ul > li').on('mouseenter', function () {
-        if (!isPC()) return;
-        clearTimeout(closeTm);
-        $header.addClass('open');
-        setHeader();
-    }).on('mouseleave', function () {
-        closeTm = setTimeout(function () { $header.removeClass('open'); setHeader(); }, 350);   // li 사이를 이동할 때(간격이 멀어도) 메가메뉴가 올라가지 않도록 여유시간
-    });
-
     // 현재 위치에 따라 헤더 색 (비주얼 위에서는 투명, 그 밖에는 흰색)
     var curSection = 0;
     function setHeader() {
@@ -99,31 +46,15 @@ $(function () {
         if ($header.hasClass('open')) { white = true; }
         $header.toggleClass('on', white);
     }
-    // 태블릿/모바일 : 맨 위로 버튼 (부드럽게 스크롤)
-    $('.btn-top').on('click', function () { $('html, body').stop().animate({ scrollTop: 0 }, 600); });
+    window.setHeader = setHeader;      // common.js 의 메가메뉴/전체메뉴가 헤더 색을 다시 계산할 때 사용
     $(window).on('scroll', function () {
-        $('.btn-top').toggleClass('show', $(window).scrollTop() > 300);
-        // 풀페이지(PC)에서는 실제 스크롤이 생기면 안 되므로 항상 0으로 고정
         if ($('body').hasClass('fullpage') && $(window).scrollTop() !== 0) { window.scrollTo(0, 0); }
         setHeader();
     });
 
-    // 태블릿/모바일 : 햄버거 → 전체 흰 화면 메뉴
-    $('.btn-menu').on('click', function () {
-        var $menu = $('.menu-full');
-        $menu.toggleClass('show');
-        $(this).find('i').toggleClass('fa-bars fa-xmark');
-        $('body').css('overflow', $menu.hasClass('show') ? 'hidden' : '');
-        setHeader();
-    });
-    $('.menu-full > ul > li > a').on('click', function (e) {
-        e.preventDefault();
-        $(this).parent().toggleClass('open').siblings().removeClass('open');
-    });
-
 
     /* ----------------------------------------------------------
-       3. 풀페이지 스크롤 (PC)
+       2. 풀페이지 스크롤 (PC)
        - .section 단위로 휠 / 키보드로 이동
        - 추천코스 섹션에서는 휠이 먼저 카드 슬라이드를 넘기고,
          마지막 카드까지 내려가면 푸터로 이동합니다.
@@ -171,8 +102,6 @@ $(function () {
         if (pc) {
             window.scrollTo(0, 0);
             $container.css('transform', 'translateY(' + (-pageY(curSection)) + 'px)');
-            // 전체 메뉴가 열려 있었다면 닫기
-            if ($('.menu-full').hasClass('show')) { $('.btn-menu').trigger('click'); }
         } else {
             $container.css('transform', '');
             if (goTop !== null) { window.scrollTo(0, goTop); }
@@ -188,6 +117,7 @@ $(function () {
     var wheelDelta = 0;
     document.addEventListener('wheel', function (e) {
         if (!$('body').hasClass('fullpage')) return;
+        if ($(e.target).closest('#map').length) { e.preventDefault(); return; }   // 지도 위에서 휠 = 지도 확대·축소 (페이지는 안 넘어감)
         e.preventDefault();
         if (locked || Math.abs(e.deltaY) < 8) return;
         var dir = e.deltaY > 0 ? 1 : -1;
@@ -221,11 +151,15 @@ $(function () {
     });
 
     // 헤더 로고 클릭 → 맨 위로
-    $('.header .logo a').on('click', function (e) { e.preventDefault(); if (isPC()) { goPage(0); } else { $('html,body').animate({ scrollTop: 0 }, 400); } });
+    $('.header .logo a').on('click', function (e) {
+        if (!$sections.length) return;   // 서브페이지(섹션 없음)에서는 링크대로 index.html 로 이동
+        e.preventDefault();
+        if (isPC()) { goPage(0); } else { $('html,body').animate({ scrollTop: 0 }, 400); }
+    });
 
 
     /* ----------------------------------------------------------
-       4. 이달의 공연 슬라이드
+       3. 이달의 공연 슬라이드
        - 사진은 왼쪽 사진과 교체되는 느낌으로 이동 (무한 반복)
        - 텍스트는 사진과 별개로 교체
        - 모바일(767px 이하)에서는 세로 카드 리스트로 보임 (JS 이동 없음)
@@ -342,8 +276,8 @@ $(function () {
 
 
     /* ----------------------------------------------------------
-       5. 이달의 할인 슬라이드
-       - 드래그 / 우측 하단 화살표 / 자동재생(일시정지 버튼)
+       4. 메인 비주얼 / 이달의 할인 슬라이드
+       - 드래그 / 카드 좌우 화살표 / 자동재생
        - 한 화면에 보이는 카드 수 : PC 4개 / 태블릿 3개 / 모바일 2개
        ---------------------------------------------------------- */
     var visualSwiper = new Swiper('.visual-slide', {
@@ -362,31 +296,21 @@ $(function () {
         grabCursor: true,
         autoplay: { delay: 4000, disableOnInteraction: false },
         pagination: { el: '.discount .progress', type: 'progressbar' },
-        navigation: { nextEl: '.discount .btns .next', prevEl: '.discount .btns .prev' },
+        navigation: { nextEl: '.discount .d-next', prevEl: '.discount .d-prev' },
         breakpoints: {
             768: { slidesPerView: 3, spaceBetween: 16 },
             1200: { slidesPerView: 4, spaceBetween: 24 }
         }
     });
 
-    $('.discount .pause').on('click', function () {
-        var $i = $(this).find('i');
-        if (discountSwiper.autoplay.running) {
-            discountSwiper.autoplay.stop();
-            $i.removeClass('fa-pause').addClass('fa-play');
-        } else {
-            discountSwiper.autoplay.start();
-            $i.removeClass('fa-play').addClass('fa-pause');
-        }
-    });
 
 
     /* ----------------------------------------------------------
-       6. 추천코스
+       5. 추천코스
        - 탭 클릭 → .course-data 의 해당 ul 로 카드/마커 교체
        - PC : 왼쪽 세로 슬라이드 / 태블릿·모바일 : 하단 가로 카드 슬라이드
        - 숫자(마커) 클릭 또는 카드 클릭 → 해당 카드로 이동
-       - 지도는 확대/축소 불가
+       - 지도는 + / - 버튼, 휠, 핀치로 확대/축소 가능
        ---------------------------------------------------------- */
     var courseSwiper = null;
     var courseTab = 0;
@@ -465,6 +389,17 @@ $(function () {
         if (courseMode === 'v') {
             courseSwiper.on('slideChange', function () {
                 if (!courseSwiper.__prog) { setCourseOn(courseSwiper.activeIndex); }
+            });
+        } else {
+            // 태블릿/모바일 : 드래그를 놓으면 클릭했을 때와 똑같이 → 그 카드가 가운데로 오고 + 선택되고 + 지도도 이동
+            var startT = 0;
+            courseSwiper.on('touchStart', function () { startT = courseSwiper.translate; });
+            courseSwiper.on('touchEnd', function () {
+                var diff = courseSwiper.translate - startT;                 // 왼쪽으로 밀면 음수
+                if (Math.abs(diff) < 30) return;                            // 클릭(거의 안 움직임)은 카드 click 이벤트가 처리
+                var step = Math.max(1, Math.round(Math.abs(diff) / 670));   // 카드 1장 폭(650 + 간격 20) 기준
+                var to = courseCur + (diff < 0 ? step : -step);
+                setTimeout(function () { goCourse(to); }, (courseSwiper.params.speed || 300) + 100);   // 스와이퍼 자체 정렬이 끝난 뒤 가운데로 맞춤
             });
         }
     }
@@ -558,11 +493,21 @@ $(function () {
             level: MAP_LEVEL,
             disableDoubleClickZoom: true
         });
-        map.setZoomable(false);                                     // 휠 / 핀치 확대·축소 막기
-        try { map.setMinLevel(MAP_LEVEL); map.setMaxLevel(MAP_LEVEL); } catch (e) { }   // 배율 고정
+        map.setZoomable(true);                                      // 휠 / 핀치 확대·축소 가능
+        try { map.setMinLevel(MAP_MIN_LEVEL); map.setMaxLevel(MAP_MAX_LEVEL); } catch (e) { }   // 확대·축소 범위
         // 좌표를 찾을 때 : 지도를 클릭하면 F12 콘솔에 li 에 붙일 좌표가 나옵니다
+        // 현재 탭의 카드 순서대로(1번 → 6번) 지도를 클릭하면, 6개가 모이면 li 에 붙일 좌표가 한 번에 정리돼 나옵니다
+        var picked = [], pickedTab = -1;
         kakao.maps.event.addListener(map, 'click', function (e) {
-            console.log('data-lat="' + e.latLng.getLat().toFixed(6) + '" data-lng="' + e.latLng.getLng().toFixed(6) + '"');
+            if (pickedTab !== courseTab) { picked = []; pickedTab = courseTab; }
+            var lat = e.latLng.getLat().toFixed(6), lng = e.latLng.getLng().toFixed(6);
+            var i = picked.length;
+            if (i >= courseItems.length) { picked = []; i = 0; }
+            picked.push('data-lat="' + lat + '" data-lng="' + lng + '"');
+            console.log((i + 1) + '번 ' + courseItems[i].name + ' → data-lat="' + lat + '" data-lng="' + lng + '"');
+            if (picked.length === courseItems.length) {
+                console.log('--- 탭 ' + courseTab + ' 전체 (순서대로 각 li 에 붙여넣기) ---\n' + picked.join('\n'));
+            }
         });
         $('.map-wrap').addClass('ready');
         buildMarkers();
@@ -580,7 +525,6 @@ $(function () {
     var rt;
     $(window).on('resize orientationchange', function () {
         clearTimeout(rt);
-        setScale();
         rt = setTimeout(function () {
             var pcChanged = (wasPC !== isPC());
             setMode();
@@ -589,7 +533,7 @@ $(function () {
             // PC ↔ 태블릿 전환 시 추천코스 슬라이드 방향 다시 만들기
             if (pcChanged) { var cur = courseCur; buildCourseSlides(); buildMarkers(); goCourse(cur, true); }
             else if (courseSwiper) { courseSwiper.update(); }
-            
+
             discountSwiper.update();
         }, 120);
     });

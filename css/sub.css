@@ -1,0 +1,647 @@
+@charset "utf-8";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Noto Serif KR', serif;
+    color: #333;
+    line-height: 1.45;
+    word-break: keep-all;
+    background: #fff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+li {
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    border: 0;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+input {
+    font: inherit;
+}
+
+i {
+    font-style: normal;
+}
+
+.wrap.sub {
+    overflow: clip;
+}
+
+
+p.test {
+    height: 300vh;
+}
+
+
+/* ==========================================================
+   한국민속촌 리디자인  sub.css  (서브페이지 공통 CSS)
+   - 헤더 / 푸터 / 변수(:root)는 base.css(또는 style.css)를 그대로 씁니다.
+   - 페이지마다 이름이 겹치지 않도록 클래스 앞에 페이지 이름표를 붙입니다.
+       운영시간 = times_   (다른 서브페이지는 ticket_ 처럼 새 이름표를 쓰세요)
+   - PC 1920 / 태블릿 1199 / 모바일 767
+   목차
+   1. 운영시간
+   ========================================================== */
+
+
+/* ==========================================================
+   1. 운영시간
+   ========================================================== */
+.times_main {
+    font-family: var(--serif);
+    color: var(--text);
+}
+
+.times_inner {
+    position: relative;
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+}
+
+@media (max-width: 1479px) {
+    .times_inner {
+        padding: 0 var(--side);
+    }
+}
+
+.times_sec_tit {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.times_sec_desc {
+    display: none;
+}
+
+
+/* 배너 */
+.times_visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 300px;
+    overflow: hidden;
+    color: #fff;
+}
+
+.times_visual_bg {
+    position: absolute;
+    inset: 0;
+}
+
+.times_visual_bg img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.times_visual_bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--dim);
+}
+
+.times_visual .times_inner {
+    z-index: 1;
+}
+
+.times_crumb {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+.times_crumb li+li::before {
+    content: '\203A';
+    /* › */
+    margin: 0 8px;
+}
+
+.times_tit {
+    margin-top: 16px;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.times_sub {
+    margin-top: 8px;
+    font-size: 20px;
+    line-height: 1.45;
+}
+
+
+/* 오늘의 운영시간 */
+.times_today {
+    padding: 120px 0;
+    background: #fff;
+}
+
+.times_today .times_sec_tit {
+    margin-bottom: 32px;
+}
+
+.times_today_box {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 48px;
+    align-items: center;
+}
+
+/* 초록 카드 */
+.times_now {
+    padding: 48px;
+    border-radius: 10px;
+    background: var(--main);
+    color: #fff;
+}
+
+.times_now_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.times_now_date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    line-height: 1.45;
+}
+
+.times_now_date i {
+    font-size: 20px;
+}
+
+.times_badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 16px;
+    border-radius: 100px;
+    background: #fff;
+    color: var(--main);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.times_badge_dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8fd14f;
+}
+
+.times_badge.is_off {
+    color: var(--text-sub);
+}
+
+.times_badge.is_off .times_badge_dot {
+    background: #bbb;
+}
+
+.times_now_time {
+    display: block;
+    margin-top: 28px;
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* 진행바 */
+.times_bar {
+    position: relative;
+    height: 4px;
+    margin-top: 40px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, .4);
+}
+
+.times_bar_fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    border-radius: 2px;
+    background: #fff;
+}
+
+.times_bar_thumb {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.times_bar_info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+/* 운영 정보 목록 */
+.times_list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 18px;
+    line-height: 26px;
+}
+
+.times_list li:last-child {
+    border-bottom: 0;
+}
+
+.times_list_k {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--sans);
+    font-weight: 700;
+}
+
+.times_list_k i {
+    font-size: 18px;
+}
+
+.times_list_v {
+    text-align: right;
+}
+
+
+/* 운영 캘린더 */
+.times_calendar {
+    padding: 120px 0;
+    background: var(--gray-bg);
+}
+
+.times_calendar .times_sec_tit {
+    margin-bottom: 32px;
+}
+
+.times_cal {
+    padding: 40px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 0 16px rgba(0, 0, 0, .1);
+}
+
+.times_cal_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.times_cal_title {
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.times_cal_nav {
+    display: flex;
+    gap: 8px;
+}
+
+.times_cal_nav button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--text);
+    border-radius: 50%;
+    color: var(--text);
+    font-size: 16px;
+    transition: .3s;
+}
+
+.times_cal_nav button:hover {
+    border-color: var(--main);
+    background: var(--main);
+    color: #fff;
+}
+
+/* 요일 / 날짜 : 7칸 */
+.times_cal_week,
+.times_cal_days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.times_cal_week {
+    margin-top: 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.times_cal_week li {
+    padding: 16px 0;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.times_cal_week .is_sun,
+.times_day.is_sun .times_num {
+    color: #a8473d;
+}
+
+.times_cal_week .is_sat,
+.times_day.is_sat .times_num {
+    color: #3b5f8f;
+}
+
+.times_day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.times_num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+.times_dot {
+    display: block;
+    width: 6px;
+    height: 6px;
+    margin-top: 6px;
+    border-radius: 50%;
+}
+
+.times_day.is_night .times_dot {
+    background: var(--main);
+}
+
+.times_day.is_normal .times_dot {
+    background: #e8a33d;
+}
+
+/* 지난달 / 다음달 날짜 */
+.times_day.is_other .times_num {
+    color: #bbb;
+}
+
+/* 오늘 */
+.times_day.is_today .times_num {
+    background: var(--main);
+    color: #fff;
+    font-weight: 700;
+}
+
+/* 범례 */
+.times_cal_legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding-top: 24px;
+    font-family: var(--sans);
+    font-size: 16px;
+    color: var(--text-sub);
+}
+
+.times_cal_legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.times_cal_legend i {
+    display: block;
+    border-radius: 50%;
+}
+
+.times_lg_today {
+    width: 16px;
+    height: 16px;
+    background: var(--main);
+}
+
+.times_lg_night {
+    width: 6px;
+    height: 6px;
+    background: var(--main);
+}
+
+.times_lg_normal {
+    width: 6px;
+    height: 6px;
+    background: #e8a33d;
+}
+
+
+/* 예매 안내 띠 */
+.times_cta {
+    background: var(--main);
+    color: #fff;
+}
+
+.times_cta_in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    height: 300px;
+}
+
+.times_cta_txt h2 {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.times_cta_txt p {
+    margin-top: 8px;
+    font-size: 20px;
+    line-height: 1.45;
+}
+
+.times_cta_btn {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 60px;
+    padding: 0 40px;
+    border-radius: 100px;
+    background: #fff;
+    color: var(--main);
+    font-size: 18px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.times_cta_btn:hover {
+    background: var(--gray-bg);
+}
+
+
+/* 태블릿 (1199px 이하)  ※ 시안 가로 1199px 기준 */
+@media (max-width: 1199px) {
+    .times_today_box {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    .times_cal {
+        padding: 32px;
+    }
+
+    .times_cal_title {
+        font-size: 24px;
+    }
+
+    .times_cal_nav button {
+        width: 40px;
+        height: 40px;
+    }
+
+    .times_day {
+        padding: 12px 0;
+    }
+
+    .times_num {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .times_cal_legend {
+        font-size: 14px;
+    }
+}
+
+
+/* 모바일 (767px 이하)  ※ 시안 가로 767px 기준 */
+@media (max-width: 767px) {
+    .times_today_box {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .times_now {
+        padding: 40px 32px;
+    }
+
+    .times_now_time {
+        font-size: 56px;
+    }
+
+    .times_bar_info {
+        font-size: 20px;
+    }
+
+    /* 캘린더 제목은 크게 + 설명 문구 보임 */
+    .times_calendar .times_sec_tit {
+        margin-bottom: 8px;
+        font-size: 48px;
+    }
+
+    .times_sec_desc {
+        display: block;
+        margin-bottom: 32px;
+        font-size: 18px;
+        line-height: 1.45;
+        color: var(--text-sub);
+    }
+
+    .times_cal {
+        padding: 24px;
+    }
+
+    .times_cal_title {
+        font-size: 32px;
+    }
+
+    .times_cal_nav button {
+        width: 48px;
+        height: 48px;
+    }
+
+    .times_cal_week li {
+        font-size: 18px;
+    }
+
+    .times_day {
+        padding: 12px 0;
+    }
+
+    .times_num {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+    .times_cal_legend {
+        font-size: 18px;
+    }
+
+    /* 예매 안내 띠 : 세로로 쌓기 */
+    .times_cta_in {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        gap: 32px;
+        height: auto;
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .times_cta_btn {
+        height: 56px;
+    }
+}
