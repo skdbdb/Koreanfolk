@@ -564,7 +564,7 @@ i {
 .menu-full .sub li a {
     display: block;
     padding: 8px 0;
-    font-size: 20px;
+    font-size: 24px;
     color: var(--text-sub);
 }
 
@@ -573,7 +573,7 @@ i {
     align-items: center;
     justify-content: center;
     margin-top: 32px;
-    height: 56px;
+    height: 63px;
     background: var(--main);
     color: #fff;
     font-size: var(--fs-base);
@@ -1544,6 +1544,10 @@ i {
         height: 24px;
         margin: 0;
         font-size: 32px;
+    }
+
+    .menu-full .btn-ticket {
+        font-size: 24px;
     }
 
     /* 비주얼 */
