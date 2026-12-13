@@ -493,7 +493,7 @@ p.test {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 32px;
+    gap: 24px;
     height: 300px;
 }
 
@@ -582,6 +582,11 @@ p.test {
     }
 
     .times_bar_info {
+        font-size: 20px;
+    }
+
+    .times_list_k,
+    .times_list_v {
         font-size: 20px;
     }
 
