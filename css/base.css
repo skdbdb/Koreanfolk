@@ -29,7 +29,7 @@ body::before {
     background: url(../img/paper.jpg) repeat;
     background-size: 400px;
     mix-blend-mode: multiply;
-    opacity: 0.3;
+    opacity: 0.4;
 }
 
 a {

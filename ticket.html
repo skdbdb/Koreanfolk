@@ -150,7 +150,199 @@
             <a href="#" class="btn-ticket">예매하기</a>
         </div>
 
-        <p class="test">이용권 안내 페이지 입니다</p>
+        <main class="ticket_main">
+
+            <!-- 비주얼 -->
+            <section class="ticket_visual">
+                <div class="ticket_visual_bg"><img src="./img/sub_banner02.jpeg" alt=""></div>
+                <div class="ticket_inner">
+                    <ol class="ticket_crumb">
+                        <li><a href="./index.html">홈</a></li>
+                        <li>이용 안내</li>
+                        <li>이용권 안내</li>
+                    </ol>
+                    <h1 class="ticket_tit">이용권 안내</h1>
+                    <p class="ticket_sub">한국민속촌을 알차게 즐기기 위한 이용 요금을 확인해 보세요!</p>
+                </div>
+            </section>
+
+            <!-- 요금표
+                 ※ 이 표의 가격이 아래 계산기에 그대로 쓰입니다. 가격을 바꾸면 계산기도 같이 바뀌어요.
+                 ※ tr 의 data-ticket 값(day / night / group)은 계산기의 이용권 버튼과 짝이라 바꾸지 마세요. -->
+            <section class="ticket_fee">
+                <div class="ticket_inner">
+                    <div class="ticket_sec_head">
+                        <h2 class="ticket_sec_tit">요금표</h2>
+                        <a href="#" class="ticket_more">할인혜택 보러가기<i class="fa-solid fa-chevron-right"></i></a>
+                    </div>
+                    <table class="ticket_table">
+                        <caption class="ticket_blind">이용권별 대인 / 소인 요금</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">구분</th>
+                                <th scope="col">대인</th>
+                                <th scope="col">소인</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr data-ticket="day">
+                                <th scope="row">종일 이용권</th>
+                                <td>39,000원</td>
+                                <td>32,000원</td>
+                            </tr>
+                            <tr data-ticket="night">
+                                <th scope="row">야간개장 이용권</th>
+                                <td>29,000원</td>
+                                <td>22,000원</td>
+                            </tr>
+                            <tr data-ticket="group">
+                                <th scope="row">단체 이용권</th>
+                                <td>30,000원</td>
+                                <td>23,000원</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 이용요금 계산기 (선택 / 합계는 sub.js 가 계산합니다) -->
+            <section class="ticket_calc">
+                <div class="ticket_inner">
+                    <h2 class="ticket_sec_tit">이용요금 계산기</h2>
+
+                    <div class="ticket_calc_box">
+                        <div class="ticket_form">
+
+                            <div class="ticket_group">
+                                <h3 class="ticket_group_tit">STEP 01 · 가는 날 선택</h3>
+                                <button type="button" class="ticket_date_btn" aria-haspopup="dialog"
+                                    aria-controls="ticketPopDate">
+                                    <i class="fa-regular fa-calendar"></i><span class="ticket_date_txt">2026.12.14
+                                        (월)</span>
+                                </button>
+                            </div>
+
+                            <div class="ticket_group">
+                                <h3 class="ticket_group_tit">STEP 02 · 이용권 선택</h3>
+                                <div class="ticket_pills" role="group" aria-label="이용권 선택">
+                                    <button type="button" class="ticket_pill on" data-ticket="day" data-short="종일"
+                                        aria-pressed="true">종일 입장권</button>
+                                    <button type="button" class="ticket_pill" data-ticket="night" data-short="야간"
+                                        aria-pressed="false">야간 개장 입장권</button>
+                                    <button type="button" class="ticket_pill" data-ticket="group" data-short="단체"
+                                        aria-pressed="false">단체 이용권</button>
+                                </div>
+                            </div>
+
+                            <div class="ticket_group">
+                                <h3 class="ticket_group_tit">STEP 03 · 인원 선택</h3>
+                                <ul class="ticket_people">
+                                    <li class="ticket_person" data-type="adult">
+                                        <div class="ticket_person_info">
+                                            <strong>대인</strong>
+                                            <span class="ticket_person_price">39,000원</span>
+                                        </div>
+                                        <button type="button" class="ticket_person_btn" aria-haspopup="dialog"
+                                            aria-controls="ticketPopPeople"><span class="ticket_person_txt">할인 / 인원
+                                                고르기</span><i class="fa-solid fa-chevron-down"></i></button>
+                                    </li>
+                                    <li class="ticket_person" data-type="child">
+                                        <div class="ticket_person_info">
+                                            <strong>소인</strong>
+                                            <span class="ticket_person_price">32,000원</span>
+                                        </div>
+                                        <button type="button" class="ticket_person_btn" aria-haspopup="dialog"
+                                            aria-controls="ticketPopPeople"><span class="ticket_person_txt">할인 / 인원
+                                                고르기</span><i class="fa-solid fa-chevron-down"></i></button>
+                                    </li>
+                                </ul>
+                                <p class="ticket_msg" role="status"></p>
+                            </div>
+                        </div>
+
+                        <aside class="ticket_sum">
+                            <p class="ticket_sum_lbl">총 결제 금액</p>
+                            <p class="ticket_sum_total" aria-live="polite">0원</p>
+                            <ul class="ticket_sum_list"></ul>
+                            <a href="#" class="ticket_sum_btn">바로 예매하기</a>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 팝업 : 뒷배경(어둡게) + 날짜 선택 + 인원·할인 선택 ===== -->
+            <div class="ticket_dim"></div>
+
+            <!-- 날짜 선택 (날짜는 sub.js 가 만듭니다) -->
+            <div class="ticket_pop" id="ticketPopDate" role="dialog" aria-modal="true"
+                aria-labelledby="ticketPopDateTit" aria-hidden="true">
+                <div class="ticket_pop_in">
+                    <div class="ticket_pop_head">
+                        <strong class="ticket_pop_tit" id="ticketPopDateTit">날짜 선택</strong>
+                        <button type="button" class="ticket_pop_close" aria-label="닫기"><i
+                                class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div class="ticket_pop_body">
+                        <div class="ticket_cal_head">
+                            <strong class="ticket_cal_title">2026년 12월</strong>
+                            <div class="ticket_cal_nav">
+                                <button type="button" class="ticket_cal_prev" aria-label="이전 달"><i
+                                        class="fa-solid fa-chevron-left"></i></button>
+                                <button type="button" class="ticket_cal_next" aria-label="다음 달"><i
+                                        class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <ul class="ticket_cal_week">
+                            <li class="is_sun">일</li>
+                            <li>월</li>
+                            <li>화</li>
+                            <li>수</li>
+                            <li>목</li>
+                            <li>금</li>
+                            <li class="is_sat">토</li>
+                        </ul>
+                        <ol class="ticket_cal_days"></ol>
+                    </div>
+                    <div class="ticket_pop_foot">
+                        <button type="button" class="ticket_pop_ok">선택 완료</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 인원 · 할인 선택 (대인 / 소인 공용 : 내용은 sub.js 가 채웁니다) -->
+            <div class="ticket_pop" id="ticketPopPeople" role="dialog" aria-modal="true"
+                aria-labelledby="ticketPopPeopleTit" aria-hidden="true">
+                <div class="ticket_pop_in">
+                    <div class="ticket_pop_head">
+                        <strong class="ticket_pop_tit" id="ticketPopPeopleTit">대인 인원 · 할인</strong>
+                        <button type="button" class="ticket_pop_close" aria-label="닫기"><i
+                                class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div class="ticket_pop_body">
+                        <p class="ticket_pop_label">인원</p>
+                        <div class="ticket_pop_row">
+                            <div>
+                                <strong class="ticket_pop_name">대인</strong>
+                                <span class="ticket_pop_price">39,000원</span>
+                            </div>
+                            <div class="ticket_counter ticket_counter_people">
+                                <button type="button" class="ticket_counter_btn ticket_minus" aria-label="한 명 줄이기"><i
+                                        class="fa-solid fa-minus"></i></button>
+                                <output class="ticket_counter_num">0</output>
+                                <button type="button" class="ticket_counter_btn ticket_plus" aria-label="한 명 늘리기"><i
+                                        class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+                        <p class="ticket_pop_label">할인 적용<small>한 명당 할인 1개만 적용돼요</small></p>
+                        <ul class="ticket_dc_list"></ul>
+                    </div>
+                    <div class="ticket_pop_foot">
+                        <button type="button" class="ticket_pop_ok">확인</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
 
         <!-- ===== footer ===== -->
         <footer class="footer">

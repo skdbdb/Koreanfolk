@@ -54,10 +54,6 @@ i {
 }
 
 
-p.test {
-    height: 300vh;
-}
-
 
 /* ==========================================================
    한국민속촌 리디자인  sub.css  (서브페이지 공통 CSS)
@@ -65,13 +61,11 @@ p.test {
    - 페이지마다 이름이 겹치지 않도록 클래스 앞에 페이지 이름표를 붙입니다.
        운영시간 = times_   (다른 서브페이지는 ticket_ 처럼 새 이름표를 쓰세요)
    - PC 1920 / 태블릿 1199 / 모바일 767
-   목차
-   1. 운영시간
    ========================================================== */
 
 
 /* ==========================================================
-   1. 운영시간
+   times.html
    ========================================================== */
 .times_main {
     font-family: var(--serif);
@@ -92,7 +86,7 @@ p.test {
 }
 
 .times_sec_tit {
-    font-size: 32px;
+    font-size: 40px;
     font-weight: 700;
     line-height: 1.2;
 }
@@ -169,7 +163,8 @@ p.test {
 }
 
 .times_today .times_sec_tit {
-    margin-bottom: 32px;
+    margin-bottom: 40px;
+    text-align: center;
 }
 
 .times_today_box {
@@ -182,7 +177,6 @@ p.test {
 /* 초록 카드 */
 .times_now {
     padding: 48px;
-    border-radius: 10px;
     background: var(--main);
     color: #fff;
 }
@@ -300,7 +294,7 @@ p.test {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-family: var(--sans);
+    font-family: var(--serif);
     font-weight: 700;
 }
 
@@ -325,7 +319,6 @@ p.test {
 
 .times_cal {
     padding: 40px;
-    border-radius: 10px;
     background: #fff;
     box-shadow: 0 0 16px rgba(0, 0, 0, .1);
 }
@@ -590,6 +583,753 @@ p.test {
         font-size: 20px;
     }
 
+
+    .times_today .times_sec_tit {
+        font-size: 48px;
+        margin-bottom: 40px;
+    }
+
+    /* 캘린더 제목은 크게 */
+    .times_calendar .times_sec_tit {
+        margin-bottom: 40px;
+        font-size: 48px;
+        text-align: center;
+    }
+
+    .times_sec_desc {
+        display: block;
+        margin-bottom: 32px;
+        font-size: 18px;
+        line-height: 1.45;
+        color: var(--text-sub);
+    }
+
+    .times_cal {
+        padding: 24px;
+    }
+
+    .times_cal_title {
+        font-size: 32px;
+    }
+
+    .times_cal_nav button {
+        width: 48px;
+        height: 48px;
+    }
+
+    .times_cal_week li {
+        font-size: 18px;
+    }
+
+    .times_day {
+        padding: 12px 0;
+    }
+
+    .times_num {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+    .times_cal_legend {
+        font-size: 18px;
+    }
+
+    /* 예매 안내 띠 : 세로로 쌓기 */
+    .times_cta_in {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        gap: 32px;
+        height: auto;
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .times_cta_btn {
+        height: 56px;
+    }
+}
+
+
+/* ==========================================================
+    ticket.html
+   ========================================================== */
+
+
+/* ==========================================================
+   1. 운영시간 : 공통
+   ========================================================== */
+.times_main {
+    font-family: var(--serif);
+    color: var(--text);
+}
+
+.times_inner {
+    position: relative;
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+}
+
+@media (max-width: 1479px) {
+    .times_inner {
+        padding: 0 var(--side);
+    }
+}
+
+.times_sec_tit {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.times_sec_desc {
+    display: none;
+    /* PC / 태블릿에서는 숨김 (모바일에서만 보임) */
+}
+
+
+/* ==========================================================
+   2. 운영시간 : 비주얼  (높이 350 / 사진 위 검정 50%)
+   ========================================================== */
+.times_visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 350px;
+    overflow: hidden;
+    color: #fff;
+}
+
+.times_visual_bg {
+    position: absolute;
+    inset: 0;
+}
+
+.times_visual_bg img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.times_visual_bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--dim);
+}
+
+.times_visual .times_inner {
+    z-index: 1;
+}
+
+.times_crumb {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+.times_crumb li+li::before {
+    content: '\203A';
+    /* › */
+    margin: 0 8px;
+}
+
+.times_tit {
+    margin-top: 16px;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.times_sub {
+    margin-top: 8px;
+    font-size: 20px;
+    line-height: 1.45;
+}
+
+
+/* ==========================================================
+   3. 운영시간 : 오늘의 운영시간
+   ========================================================== */
+.times_today {
+    padding: 120px 0;
+    background: #fff;
+}
+
+.times_today .times_sec_tit {
+    margin-bottom: 32px;
+}
+
+.times_today_box {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 48px;
+    align-items: center;
+}
+
+/* 오늘 현황 카드 : 상태(운영중 / 오픈 전 / 운영 종료)에 따라 색이 바뀜 */
+.times_now {
+    position: relative;
+    overflow: hidden;
+    padding: 40px 48px;
+    background: var(--main);
+    color: #fff;
+}
+
+.times_now::before {
+    content: '';
+    position: absolute;
+    right: -120px;
+    top: -160px;
+    width: 440px;
+    height: 440px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 70%);
+    pointer-events: none;
+}
+
+.times_now>* {
+    position: relative;
+}
+
+.times_now_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.times_now_date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    line-height: 1.45;
+}
+
+.times_now_date i {
+    font-size: 20px;
+}
+
+.times_badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 36px;
+    padding: 0 18px;
+    border-radius: 100px;
+    background: #fff;
+    color: var(--main);
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+
+.times_badge_dot {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #8fd14f;
+}
+
+.times_now.is_on .times_badge_dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #8fd14f;
+    animation: timesPulse 1.6s ease-out infinite;
+}
+
+.times_now.is_before .times_badge_dot {
+    background: #e8a33d;
+}
+
+.times_now.is_off .times_badge_dot {
+    background: #aaa;
+}
+
+@keyframes timesPulse {
+    0% {
+        transform: scale(1);
+        opacity: .7;
+    }
+
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+/* 남은 시간 (시 : 분 : 초) */
+.times_count_top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+.times_count_label {
+    font-weight: 700;
+    opacity: .9;
+}
+
+.times_hours {
+    opacity: .85;
+}
+
+.times_hours strong {
+    margin-left: 8px;
+    font-weight: 500;
+}
+
+.times_count {
+    margin-top: 4px;
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.times_count small {
+    margin: 0 14px 0 4px;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0;
+    opacity: .8;
+}
+
+.times_count small:last-child {
+    margin-right: 0;
+}
+
+.times_off_msg {
+    display: none;
+    margin-top: 4px;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.times_now.is_off .times_count {
+    display: none;
+}
+
+.times_now.is_off .times_off_msg {
+    display: block;
+}
+
+/* 하루 타임라인 바 (야간 개장 구간은 노란색) */
+.times_bar {
+    position: relative;
+    height: 10px;
+    margin-top: 40px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, .25);
+}
+
+.times_bar_night {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: none;
+    border-radius: 0 5px 5px 0;
+    background: #e8a33d;
+}
+
+.times_bar.has_night .times_bar_night {
+    display: block;
+}
+
+.times_bar_night em {
+    position: absolute;
+    right: 0;
+    bottom: 18px;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 700;
+    color: #ffd58a;
+    white-space: nowrap;
+}
+
+.times_bar_fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    border-radius: 5px;
+    background: #fff;
+}
+
+.times_bar_thumb {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, .3);
+}
+
+.times_now.is_on .times_bar_thumb {
+    animation: timesRing 2s ease-out infinite;
+}
+
+@keyframes timesRing {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, .6);
+    }
+
+    100% {
+        box-shadow: 0 0 0 14px rgba(255, 255, 255, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .times_now.is_on .times_badge_dot::after,
+    .times_now.is_on .times_bar_thumb {
+        animation: none;
+    }
+}
+
+.times_bar_info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+/* 운영 정보 목록 */
+.times_list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 18px;
+    line-height: 26px;
+}
+
+.times_list li:last-child {
+    border-bottom: 0;
+}
+
+.times_list_k {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--serif);
+    font-weight: 700;
+}
+
+.times_list_k i {
+    font-size: 18px;
+}
+
+.times_list_v {
+    text-align: right;
+}
+
+
+/* ==========================================================
+   4. 운영시간 : 운영 캘린더
+   ========================================================== */
+.times_calendar {
+    padding: 120px 0;
+    background: var(--gray-bg);
+}
+
+.times_calendar .times_sec_tit {
+    margin-bottom: 32px;
+}
+
+.times_cal {
+    padding: 40px;
+    background: #fff;
+    box-shadow: 0 0 16px rgba(0, 0, 0, .1);
+}
+
+.times_cal_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.times_cal_title {
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.times_cal_nav {
+    display: flex;
+    gap: 8px;
+}
+
+.times_cal_nav button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--text);
+    border-radius: 50%;
+    color: var(--text);
+    font-size: 16px;
+    transition: .3s;
+}
+
+.times_cal_nav button:hover {
+    border-color: var(--main);
+    background: var(--main);
+    color: #fff;
+}
+
+/* 요일 / 날짜 : 7칸 */
+.times_cal_week,
+.times_cal_days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.times_cal_week {
+    margin-top: 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.times_cal_week li {
+    padding: 16px 0;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.times_cal_week .is_sun,
+.times_day.is_sun .times_num {
+    color: #a8473d;
+}
+
+.times_cal_week .is_sat,
+.times_day.is_sat .times_num {
+    color: #3b5f8f;
+}
+
+.times_day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.times_num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+.times_dot {
+    display: block;
+    width: 6px;
+    height: 6px;
+    margin-top: 6px;
+    border-radius: 50%;
+}
+
+.times_day.is_night .times_dot {
+    background: var(--main);
+}
+
+.times_day.is_normal .times_dot {
+    background: #e8a33d;
+}
+
+/* 지난달 / 다음달 날짜 */
+.times_day.is_other .times_num {
+    color: #bbb;
+}
+
+/* 오늘 */
+.times_day.is_today .times_num {
+    background: var(--main);
+    color: #fff;
+    font-weight: 700;
+}
+
+/* 범례 */
+.times_cal_legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding-top: 24px;
+    font-family: var(--sans);
+    font-size: 16px;
+    color: var(--text-sub);
+}
+
+.times_cal_legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.times_cal_legend i {
+    display: block;
+    border-radius: 50%;
+}
+
+.times_lg_today {
+    width: 16px;
+    height: 16px;
+    background: var(--main);
+}
+
+.times_lg_night {
+    width: 6px;
+    height: 6px;
+    background: var(--main);
+}
+
+.times_lg_normal {
+    width: 6px;
+    height: 6px;
+    background: #e8a33d;
+}
+
+
+/* ==========================================================
+   5. 운영시간 : 예매 안내 띠
+   ========================================================== */
+.times_cta {
+    background: var(--main);
+    color: #fff;
+}
+
+.times_cta_in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    height: 300px;
+}
+
+.times_cta_txt h2 {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.times_cta_txt p {
+    margin-top: 8px;
+    font-size: 20px;
+    line-height: 1.45;
+}
+
+.times_cta_btn {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 60px;
+    padding: 0 40px;
+    border-radius: 100px;
+    background: #fff;
+    color: var(--main);
+    font-size: 18px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.times_cta_btn:hover {
+    background: var(--gray-bg);
+}
+
+
+/* ==========================================================
+   태블릿 (1199px 이하)  ※ 시안 가로 1199px 기준
+   ========================================================== */
+@media (max-width: 1199px) {
+    .times_today_box {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    .times_cal {
+        padding: 32px;
+    }
+
+    .times_cal_title {
+        font-size: 24px;
+    }
+
+    .times_cal_nav button {
+        width: 40px;
+        height: 40px;
+    }
+
+    .times_day {
+        padding: 12px 0;
+    }
+
+    .times_num {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .times_cal_legend {
+        font-size: 14px;
+    }
+}
+
+
+/* ==========================================================
+   모바일 (767px 이하)  ※ 시안 가로 767px 기준
+   ========================================================== */
+@media (max-width: 767px) {
+    .times_today_box {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .times_now {
+        padding: 40px 32px;
+    }
+
+    .times_count_top {
+        font-size: 18px;
+    }
+
+    .times_off_msg {
+        font-size: 36px;
+    }
+
+    .times_bar_info {
+        font-size: 20px;
+    }
+
     /* 캘린더 제목은 크게 + 설명 문구 보임 */
     .times_calendar .times_sec_tit {
         margin-bottom: 8px;
@@ -648,5 +1388,961 @@ p.test {
 
     .times_cta_btn {
         height: 56px;
+    }
+}
+
+
+/* ==========================================================
+  ticket.html
+   ========================================================== */
+.ticket_main {
+    font-family: var(--serif);
+    color: var(--text);
+}
+
+.ticket_inner {
+    position: relative;
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+}
+
+@media (max-width: 1479px) {
+    .ticket_inner {
+        padding: 0 var(--side);
+    }
+}
+
+/* 화면에는 안 보이고 스크린리더만 읽는 글자 */
+.ticket_blind {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.ticket_sec_tit {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* 팝업이 열려 있는 동안 뒤 화면은 스크롤 잠금 */
+body.ticket_lock {
+    overflow: hidden;
+}
+
+
+/* ----- 비주얼 (높이 350 / 사진 위 검정 50%) ----- */
+.ticket_visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 350px;
+    overflow: hidden;
+    color: #fff;
+}
+
+.ticket_visual_bg {
+    position: absolute;
+    inset: 0;
+}
+
+.ticket_visual_bg img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ticket_visual_bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--dim);
+}
+
+.ticket_visual .ticket_inner {
+    z-index: 1;
+}
+
+.ticket_crumb {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+.ticket_crumb li+li::before {
+    content: '\203A';
+    margin: 0 8px;
+}
+
+.ticket_tit {
+    margin-top: 16px;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.ticket_sub {
+    margin-top: 8px;
+    font-size: 20px;
+    line-height: 1.45;
+}
+
+
+/* ----- 요금표 ----- */
+.ticket_fee {
+    padding: 120px 0;
+    background: #fff;
+}
+
+.ticket_sec_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.ticket_more {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    color: var(--text-sub);
+    transition: .3s;
+}
+
+.ticket_more:hover {
+    color: var(--main);
+}
+
+.ticket_more i {
+    font-size: 14px;
+}
+
+.ticket_table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 18px;
+}
+
+.ticket_table thead th {
+    height: 48px;
+    background: var(--main);
+    color: #fff;
+    font-weight: 700;
+}
+
+.ticket_table tbody th,
+.ticket_table tbody td {
+    height: 56px;
+    font-weight: 400;
+}
+
+.ticket_table tbody tr:nth-child(even) {
+    background: var(--gray-bg);
+}
+
+.ticket_table tbody tr:last-child>* {
+    border-bottom: 1px solid var(--line);
+}
+
+
+/* ----- 이용요금 계산기 ----- */
+.ticket_calc {
+    padding: 120px 0;
+    background: var(--gray-bg);
+}
+
+.ticket_calc .ticket_sec_tit {
+    margin-bottom: 40px;
+}
+
+.ticket_calc_box {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* 왼쪽 : 선택 영역 */
+.ticket_form {
+    padding: 48px;
+    background: #fff;
+}
+
+.ticket_group+.ticket_group {
+    margin-top: 40px;
+}
+
+.ticket_group_tit {
+    margin-bottom: 24px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--main);
+}
+
+/* STEP 01 : 날짜 */
+.ticket_date_btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 224px;
+    height: 48px;
+    padding: 0 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #fff;
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--text);
+    transition: .3s;
+}
+
+.ticket_date_btn:hover {
+    border-color: var(--main);
+}
+
+.ticket_date_btn i {
+    font-size: 18px;
+}
+
+/* STEP 02 : 이용권 알약 */
+.ticket_pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ticket_pill {
+    height: 36px;
+    padding: 0 24px;
+    border: 1px solid var(--main);
+    border-radius: 100px;
+    background: #fff;
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--main);
+    transition: .3s;
+}
+
+.ticket_pill:hover {
+    background: var(--gray-bg);
+}
+
+.ticket_pill.on {
+    background: var(--main);
+    color: #fff;
+    font-weight: 700;
+}
+
+/* STEP 03 : 인원 */
+.ticket_people {
+    margin-top: -8px;
+}
+
+.ticket_person {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 0;
+}
+
+.ticket_person+.ticket_person {
+    border-top: 1px solid var(--text);
+}
+
+.ticket_person_info strong {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.ticket_person_price {
+    display: block;
+    margin-top: 4px;
+    font-size: 20px;
+    line-height: 1.3;
+    color: var(--text-sub);
+}
+
+.ticket_person_btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0 8px 8px;
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.ticket_person_btn i {
+    font-size: 14px;
+    transition: .3s;
+}
+
+.ticket_person_btn:hover i {
+    transform: translateY(2px);
+}
+
+.ticket_person_btn.is_set .ticket_person_txt {
+    color: var(--main);
+}
+
+/* 이용권을 바꿔서 할인이 풀렸을 때 안내 */
+.ticket_msg {
+    display: none;
+    margin-top: 8px;
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.5;
+    color: #a8473d;
+}
+
+.ticket_msg.is_show {
+    display: block;
+}
+
+/* 오른쪽 : 결제 금액 */
+.ticket_sum {
+    display: flex;
+    flex-direction: column;
+    padding: 48px;
+    background: var(--main);
+    color: #fff;
+}
+
+.ticket_sum_lbl {
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.ticket_sum_total {
+    margin-top: 12px;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.ticket_sum_list {
+    flex: 1;
+    margin-top: 32px;
+}
+
+.ticket_sum_list li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.ticket_sum_list li+li {
+    margin-top: 12px;
+}
+
+.ticket_sum_dots {
+    flex: 1;
+    min-width: 16px;
+    border-bottom: 1px dotted rgba(255, 255, 255, .6);
+    transform: translateY(-4px);
+}
+
+.ticket_sum_v {
+    flex: none;
+}
+
+.ticket_sum_list .is_dc {
+    color: #ffd98a;
+}
+
+.ticket_sum_list .is_empty {
+    font-size: 18px;
+    color: rgba(255, 255, 255, .7);
+}
+
+.ticket_sum_btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+    margin-top: 32px;
+    border-radius: 100px;
+    background: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--main);
+    transition: .3s;
+}
+
+.ticket_sum_btn:hover {
+    background: var(--gray-bg);
+}
+
+.ticket_sum_btn.is_off {
+    opacity: .5;
+    pointer-events: none;
+}
+
+
+/* ==========================================================
+   팝업 (날짜 선택 / 인원·할인 선택)
+   - PC : 화면 가운데 모달 / 태블릿·모바일 : 아래에서 올라오는 시트(위쪽 좌우 둥글게)
+   - 팝업이 열리면 .ticket_dim(뒷배경 어둡게)과 .ticket_pop 에 is_open 이 붙습니다.
+   ========================================================== */
+.ticket_dim {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, .4);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s, visibility 0s .3s;
+}
+
+.ticket_dim.is_open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .3s;
+}
+
+.ticket_pop {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    width: 460px;
+    max-width: calc(100% - 40px);
+    max-height: calc(100% - 80px);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, .2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -46%);
+    transition: opacity .3s, transform .3s, visibility 0s .3s;
+}
+
+.ticket_pop.is_open {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%);
+    transition: opacity .3s, transform .3s;
+}
+
+.ticket_pop_in {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.ticket_pop_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 32px 0;
+}
+
+.ticket_pop_tit {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.ticket_pop_close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-right: -8px;
+    border-radius: 50%;
+    font-size: 20px;
+    color: var(--text);
+    transition: .3s;
+}
+
+.ticket_pop_close:hover {
+    background: var(--gray-bg);
+}
+
+.ticket_pop_body {
+    min-height: 0;
+    padding: 20px 32px 8px;
+    overflow-y: auto;
+}
+
+.ticket_pop_foot {
+    padding: 16px 32px 32px;
+}
+
+.ticket_pop_ok {
+    display: block;
+    width: 100%;
+    height: 56px;
+    border-radius: 100px;
+    background: var(--main);
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    transition: .3s;
+}
+
+.ticket_pop_ok:hover {
+    background: var(--main-dark);
+}
+
+/* --- 날짜 선택 --- */
+.ticket_cal_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.ticket_cal_title {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.ticket_cal_nav {
+    display: flex;
+    gap: 8px;
+}
+
+.ticket_cal_nav button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    font-size: 14px;
+    color: var(--text);
+    transition: .3s;
+}
+
+.ticket_cal_nav button:hover:not(:disabled) {
+    border-color: var(--main);
+    color: var(--main);
+}
+
+.ticket_cal_nav button:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+.ticket_cal_week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    font-size: 16px;
+    color: var(--text-sub);
+}
+
+.ticket_cal_days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    row-gap: 4px;
+    margin-top: 8px;
+}
+
+.ticket_day {
+    display: block;
+    width: 100%;
+    height: 48px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--text);
+    transition: .2s;
+}
+
+.ticket_day:hover:not(:disabled) {
+    background: var(--gray-bg);
+}
+
+.ticket_cal_week .is_sun,
+.ticket_day.is_sun {
+    color: #a8473d;
+}
+
+.ticket_cal_week .is_sat,
+.ticket_day.is_sat {
+    color: #3b5f8f;
+}
+
+.ticket_day.is_today {
+    border-color: var(--main);
+}
+
+.ticket_day:disabled {
+    color: #c4c4c4;
+    cursor: not-allowed;
+}
+
+.ticket_day.is_sel,
+.ticket_day.is_sel:hover {
+    border-color: var(--main);
+    background: var(--main);
+    color: #fff;
+    font-weight: 700;
+}
+
+/* --- 인원·할인 선택 --- */
+.ticket_pop_label {
+    margin-bottom: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--main);
+}
+
+.ticket_pop_label small {
+    margin-left: 8px;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-sub);
+}
+
+.ticket_pop_row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0 24px;
+}
+
+.ticket_pop_row strong {
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.ticket_pop_row span {
+    display: block;
+    margin-top: 2px;
+    font-size: 16px;
+    color: var(--text-sub);
+}
+
+.ticket_counter {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ticket_counter_btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--text);
+    border-radius: 50%;
+    font-size: 14px;
+    color: var(--text);
+    transition: .3s;
+}
+
+.ticket_counter_btn:hover:not(:disabled) {
+    border-color: var(--main);
+    background: var(--main);
+    color: #fff;
+}
+
+.ticket_counter_btn:disabled {
+    border-color: #ccc;
+    color: #ccc;
+    cursor: not-allowed;
+}
+
+.ticket_counter_num {
+    min-width: 28px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.ticket_dc_list {
+    border-bottom: 1px solid var(--line);
+}
+
+.ticket_dc {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+}
+
+.ticket_dc_info strong {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.ticket_dc_info em {
+    margin-left: 8px;
+    font-style: normal;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--main);
+}
+
+.ticket_dc_info p {
+    margin-top: 2px;
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-sub);
+}
+
+.ticket_dc .ticket_counter {
+    gap: 12px;
+}
+
+.ticket_dc .ticket_counter_btn {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+}
+
+.ticket_dc .ticket_counter_num {
+    min-width: 20px;
+    font-size: 18px;
+}
+
+/* 이 이용권 / 이 대상에는 쓸 수 없는 할인 */
+.ticket_dc.is_off .ticket_dc_info strong,
+.ticket_dc.is_off .ticket_dc_info em {
+    color: #aaa;
+}
+
+.ticket_dc.is_off .ticket_counter {
+    opacity: .4;
+}
+
+
+/* ==========================================================
+   태블릿 (1199px 이하)
+   ========================================================== */
+@media (max-width: 1199px) {
+    .ticket_calc_box {
+        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    }
+
+    /* 팝업 : 아래에서 올라오는 시트 */
+    .ticket_pop {
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: auto;
+        max-width: none;
+        max-height: 90%;
+        border-radius: 24px 24px 0 0;
+        box-shadow: none;
+        opacity: 1;
+        transform: translateY(100%);
+        transition: transform .35s cubic-bezier(.2, .8, .2, 1), visibility 0s .35s;
+    }
+
+    .ticket_pop.is_open {
+        transform: translateY(0);
+        transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    /* 시트 위쪽 손잡이 */
+    .ticket_pop::before {
+        content: '';
+        flex: none;
+        width: 56px;
+        height: 6px;
+        margin: 16px auto 0;
+        border-radius: 3px;
+        background: #ddd;
+    }
+
+    .ticket_pop_in {
+        width: 100%;
+        max-width: 640px;
+        margin: 0 auto;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .ticket_pop_head {
+        padding-top: 16px;
+    }
+
+    .ticket_day {
+        height: 56px;
+        font-size: 20px;
+    }
+
+    .ticket_cal_week {
+        font-size: 18px;
+    }
+}
+
+
+/* ==========================================================
+   모바일 (767px 이하)
+   ========================================================== */
+@media (max-width: 767px) {
+
+    .ticket_sec_tit {
+        font-size: 40px;
+        text-align: center;
+    }
+
+    .ticket_sec_head {
+        justify-content: center;
+    }
+
+    .ticket_more {
+        display: none;
+    }
+
+    .ticket_table thead th {
+        height: 64px;
+        font-size: 20px;
+    }
+
+    .ticket_table tbody th,
+    .ticket_table tbody td {
+        height: 88px;
+    }
+
+    .ticket_calc_box {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ticket_sum_btn {
+        height: 64px;
+    }
+
+    /* 팝업 : 모바일 시안은 767 기준이라 조금 더 크게 */
+    .ticket_pop_in {
+        max-width: none;
+    }
+
+    .ticket_pop_head {
+        padding: 16px 32px 0;
+    }
+
+    .ticket_pop_tit {
+        font-size: 28px;
+    }
+
+    .ticket_pop_close {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+    }
+
+    .ticket_pop_body {
+        padding: 24px 32px 8px;
+    }
+
+    .ticket_pop_foot {
+        padding: 24px 32px 40px;
+    }
+
+    .ticket_pop_ok {
+        height: 72px;
+        font-size: 22px;
+    }
+
+    .ticket_cal_title {
+        font-size: 28px;
+    }
+
+    .ticket_cal_nav button {
+        width: 48px;
+        height: 48px;
+        font-size: 16px;
+    }
+
+    .ticket_cal_week {
+        padding: 12px 0;
+        font-size: 20px;
+    }
+
+    .ticket_day {
+        height: 76px;
+        font-size: 24px;
+    }
+
+    .ticket_pop_label {
+        font-size: 22px;
+    }
+
+    .ticket_pop_label small {
+        font-size: 16px;
+    }
+
+    .ticket_pop_row strong {
+        font-size: 26px;
+    }
+
+    .ticket_pop_row span {
+        font-size: 18px;
+    }
+
+    .ticket_counter_btn {
+        width: 56px;
+        height: 56px;
+        font-size: 16px;
+    }
+
+    .ticket_counter_num {
+        font-size: 26px;
+    }
+
+    .ticket_dc {
+        padding: 20px 0;
+    }
+
+    .ticket_dc_info strong {
+        font-size: 22px;
+    }
+
+    .ticket_dc_info em {
+        font-size: 18px;
+    }
+
+    .ticket_dc_info p {
+        font-size: 16px;
+    }
+
+    .ticket_dc .ticket_counter_btn {
+        width: 48px;
+        height: 48px;
+        font-size: 14px;
+    }
+
+    .ticket_dc .ticket_counter_num {
+        min-width: 24px;
+        font-size: 22px;
     }
 }
