@@ -48,9 +48,12 @@ $(function () {
             $now.find('.times_badge_txt').text(status === 'on' ? '운영중' : (status === 'before' ? '오픈 전' : '운영 종료'));
             $now.find('.times_count_label').text(status === 'on' ? '마감까지' : (status === 'before' ? '오픈까지' : '운영 종료'));
             $now.find('.times_now_time').text(TIMES_OPEN + ' - ' + close);
-            $now.find('.times_h').text(timesPad(Math.floor(left / 3600)));
-            $now.find('.times_m').text(timesPad(Math.floor(left % 3600 / 60)));
-            $now.find('.times_s').text(timesPad(left % 60));
+            // 막대 아래 가운데 글자 : "마감까지 00시간 00분" (초는 표시 안 함)
+            var $mid = $now.find('.times_bar_info span').not('.times_close_txt').eq(1);
+            if ($mid.length) {
+                var lbl = status === 'on' ? '마감까지' : (status === 'before' ? '오픈까지' : '운영 종료');
+                $mid.text(status === 'off' ? lbl : lbl + ' ' + timesPad(Math.floor(left / 3600)) + '시간 ' + timesPad(Math.floor(left % 3600 / 60)) + '분');
+            }
             $now.find('.times_close_txt').text(close + ' 마감');
             $now.find('.times_bar_fill').css('width', pct + '%');
             $now.find('.times_bar_thumb').css('left', pct + '%');

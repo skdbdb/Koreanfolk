@@ -1601,6 +1601,7 @@
     .course-head .sec-tit {
         width: 100%;
         text-align: center;
+        font-size: 48px;
     }
 
     .course-head .tab {
@@ -1633,12 +1634,12 @@
         padding: 0;
     }
 
-    .course .course-data p {
-        font-size: 18px
+    .course-slide .card .name {
+        font-size: var(--fs-h3);
     }
 
-    .course-data h4 {
-        font-size: 32px;
+    .course .course-data p {
+        font-size: 18px
     }
 
     .map-wrap {

@@ -131,7 +131,6 @@ i {
 
 .times_crumb {
     display: flex;
-    align-items: center;
     font-size: 16px;
     line-height: 1.45;
 }
@@ -164,7 +163,6 @@ i {
 
 .times_today .times_sec_tit {
     margin-bottom: 40px;
-    text-align: center;
 }
 
 .times_today_box {
@@ -1330,9 +1328,13 @@ i {
         font-size: 20px;
     }
 
+    .times_today .times_sec_tit {
+        text-align: center;
+    }
+
     /* 캘린더 제목은 크게 + 설명 문구 보임 */
     .times_calendar .times_sec_tit {
-        margin-bottom: 8px;
+        margin-bottom: 40px;
         font-size: 48px;
     }
 
@@ -1593,10 +1595,10 @@ body.ticket_lock {
 .ticket_date_btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 12px;
-    min-width: 224px;
     height: 48px;
-    padding: 0 20px;
+    padding: 0 24px;
     border: 1px solid #ddd;
     border-radius: 4px;
     background: #fff;
@@ -2211,7 +2213,7 @@ body.ticket_lock {
 @media (max-width: 767px) {
 
     .ticket_sec_tit {
-        font-size: 40px;
+        font-size: 48px;
         text-align: center;
     }
 
@@ -2239,6 +2241,30 @@ body.ticket_lock {
 
     .ticket_sum_btn {
         height: 64px;
+    }
+
+    .ticket_group_tit {
+        font-size: 24px;
+    }
+
+    .ticket_group_tit span.ticket_date_txt {
+        font-size: 20px;
+    }
+
+    .ticket_group .ticket_pill {
+        font-size: 20px;
+    }
+
+    .ticket_group .ticket_person_info strong {
+        font-size: 28px;
+    }
+
+    .ticket_group .ticket_person_info span {
+        font-size: 24px;
+    }
+
+    .ticket_group .ticket_person_txt {
+        font-size: 20px;
     }
 
     /* 팝업 : 모바일 시안은 767 기준이라 조금 더 크게 */
