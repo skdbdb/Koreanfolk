@@ -1656,6 +1656,7 @@ body.ticket_lock {
     justify-content: space-between;
     gap: 16px;
     padding: 24px 0;
+    cursor: pointer;
 }
 
 .ticket_person+.ticket_person {

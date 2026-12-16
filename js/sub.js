@@ -419,11 +419,12 @@ $(function () {
                 });
             };
 
-            $persons.find('.ticket_person_btn').on('click', function () {
-                popType = $(this).closest('.ticket_person').data('type');
+            $persons.on('click', function () {
+                var $btn = $(this).find('.ticket_person_btn');
+                popType = $(this).data('type');
                 $msg.removeClass('is_show');
                 refreshPeople();
-                openPop($popPeople, $(this));
+                openPop($popPeople, $btn);
             });
 
             $popPeople.on('click', '.ticket_plus, .ticket_minus', function () {

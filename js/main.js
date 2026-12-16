@@ -545,4 +545,21 @@ $(function () {
     perfRender(0, true);
     setMode();
     setHeader();
+
+
+    /* TOP 버튼 */
+    var $top = $('.btn-top');
+    if ($top.length && $('.visual').length) {
+        var checkTop = function () {
+            var show = $('body').hasClass('fullpage')
+                ? curSection > 0                                          // PC 풀페이지 : 비주얼을 벗어나는 순간
+                : $('.visual')[0].getBoundingClientRect().bottom <= 0;    // 태블릿·모바일 : 스크롤
+            $top.toggleClass('show', show);
+        };
+        setInterval(checkTop, 100);      // 풀페이지는 스크롤 이벤트가 없어서 0.1초마다 확인
+
+        $top.on('click', function () {
+            if (isPC()) { goPage(0); } else { $('html, body').animate({ scrollTop: 0 }, 400); }
+        });
+    }
 });
