@@ -224,6 +224,8 @@ $(function () {
             }
             $s.data('d', d);
         });
+        $perfSlides.removeClass('dim').not($perfSlides.eq(perfCur)).addClass('dim');   // 포커스 안 된 사진에 dim 클래스
+        // 텍스트 교체 (사진과 별개)
         // 텍스트 교체 (사진과 별개)
         $('.perf .info').html($perfSlides.eq(perfCur).find('.txt').clone());
     }
